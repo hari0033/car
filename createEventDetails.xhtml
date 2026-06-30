@@ -1,0 +1,1725 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+<h:head>
+<title><h:outputText value="#{createEventBackingBean.m_bLoaded ? 'Loaded Event' : 'Event'}"/></title>
+<f:facet name="first">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+ </f:facet>
+<style>
+.topAligned {
+    vertical-align: top;
+}
+.centerAligned {
+    vertical-align: middle;
+     
+}
+ </style>
+ <script src="../scripts/cart2.js"></script>
+ 
+</h:head>
+<h:body>
+<f:view id="eventCreationDetailsViewId">
+
+	<h:form id="eventCreationDetailsFormId" styleClass="mainForm">
+	<div id="container">
+	<ui:insert name="header">
+				<ui:include src="header.xhtml" />
+		</ui:insert>
+	<div style="clear:both;height:5px;"></div>
+		<div class="breakcrumb">
+		<c:if test="#{createEventBackingBean.m_bIsCreateModify eq 'false'}" >
+			<p:commandLink id="home" onclick="window.location.href = 'redirecttohome.xhtml'" >Home</p:commandLink>
+        	<h:outputText value=" >> " /><h:outputText value="Event Creation" />
+        	<h:outputText value=" >> " /><h:outputText id="createEventB" rendered="#{createEventBackingBean.m_bIsCreateEvent}" value="Create Event"/>
+        	<p:commandLink id="searchEventB" action="#{createEventBackingBean.onSearchEventLinkClicked}" rendered="#{!createEventBackingBean.m_bIsCreateEvent}">Search Events</p:commandLink>
+        	<h:outputText value=" >> " /><h:outputText value="#{createEventBackingBean.m_bLoaded eq 'true' ? 'Loaded Event' : 'Event'}" />
+        	<h:outputText value=" >> " /><h:outputText value="#{createEventBackingBean.m_strBreadCrumbText}" style="font-weight:bold !important;"/>
+        </c:if>
+        <c:if test="#{createEventBackingBean.m_bIsCreateModify eq 'true'}" >
+        	<p:commandLink id="home" onclick="window.location.href = 'redirecttohome.xhtml'" >Home</p:commandLink>
+        	<h:outputText value=" >> " /><h:outputText value="Event Creation" />
+        	<h:outputText value=" >> " /><h:outputText id="createEventB" value="Create Event"/>
+        	<h:outputText value=" >> " /><h:outputText value="#{createEventBackingBean.m_bLoaded eq 'true' ? 'Loaded Event' : 'Event'}" />
+        	<h:outputText value=" >> " /><h:outputText value="#{createEventBackingBean.m_strBreadCrumbText}" style="font-weight:bold !important;"/>
+        </c:if>
+		</div>
+		<p:messages id="messages" autoUpdate="false" closable="true" />
+		<div style="clear: both; height: 5px;"></div>
+		<p:focus id="formFocusID" for="eventDesc" />
+		<p:focus id="formFocusIDDynamic" for="#{createEventBackingBean.focusProperty}" />
+	<p:panel id="commonPanel" header="Event" style="margin-bottom:10px;">
+        
+        <h:panelGrid columns="8" cellpadding="5" styleClass="searchTable" >
+            <h:outputLabel for="eventName" value="Event Name" styleClass="required"/>
+            <p:inputText id="eventName" value="#{createEventBackingBean.m_strEventName}" disabled="true" styleClass="inputBoxLarge" style="text-transform: uppercase;"/>
+ 
+            <p:outputLabel for="eventRevision" value="Event Revision" styleClass="required"/>
+            <p:inputText id="eventRevision" value="#{createEventBackingBean.m_nEventRevision}" disabled="true" styleClass="inputBoxVerySmall"/>
+ 
+ 			<p:outputLabel for="eventDesc" value="Event Description" styleClass="required"/>
+            <p:inputText id="eventDesc" style="width:80%;text-transform: uppercase;" value="#{createEventBackingBean.m_strEventDesc}" 
+            	disabled="#{createEventBackingBean.m_bDescriptionEditable}" maxlength="30"/>
+            
+        </h:panelGrid>
+        <h:panelGrid columns="4" border="0" columnClasses="topAligned,topAligned,topAligned,topAligned">
+	        
+	        <p:fieldset id="eventTypeField" legend="Event Type" style="height:150px;background-color: #DEE2E3 !important;" styleClass="divwidth200px">
+	        
+	        <p:selectOneRadio id="eType" Label="Event Type" value="#{createEventBackingBean.m_strEventType}" layout="grid" columns="1" disabled="true" 
+	        rendered="#{!createEventBackingBean.m_bolIsIPSUser}">
+	            <f:selectItem itemLabel="Budget" itemValue="BUCE" />
+	            <f:selectItem itemLabel="Mass Production" itemValue="MPCE" />
+	            <f:selectItem itemLabel="New Model" itemValue="NMCE" />
+	            
+        	</p:selectOneRadio>
+        	
+        	<p:selectOneRadio id="eTypeIPS" Label="Event Type" value="#{createEventBackingBean.m_strEventType}" layout="grid" columns="1" disabled="true" 
+	        rendered="#{createEventBackingBean.m_bolIsIPSUser}">
+	            <f:selectItem itemLabel="Budget" itemValue="BUCE" />
+	            <f:selectItem itemLabel="Actual" itemValue="MPCE" />
+	            <f:selectItem itemLabel="New Model" itemValue="NMCE" />
+	            
+        	</p:selectOneRadio>
+        	</p:fieldset>
+	        
+	        
+	        <p:fieldset id="productfield" legend="Product" style="height:150px;background-color: #DEE2E3 !important;" styleClass="divwidth200px">
+	        
+	        <p:selectOneRadio id="product" value="#{createEventBackingBean.m_strProductType}" layout="grid" columns="1" disabled="true"
+	        rendered="#{!createEventBackingBean.m_bLoaded}">
+	            <f:selectItem itemLabel="Automobile" itemValue="4" />
+	            <f:selectItem itemLabel="PSP" itemValue="2" />            
+	            <f:selectItem itemLabel="IPS" itemValue="5" />
+	        </p:selectOneRadio>
+	        
+	        <p:selectOneRadio id="productLoaded" value="#{createEventBackingBean.m_strProductType}" layout="grid" columns="1" disabled="true"
+	        rendered="#{createEventBackingBean.m_bLoaded}">
+	            <f:selectItem itemLabel="Automobile" itemValue="4" />
+	            <f:selectItem itemLabel="Motorcycle" itemValue="2" />
+	            <f:selectItem itemLabel="TRX" itemValue="3" />
+	            <f:selectItem itemLabel="IPS" itemValue="5" />
+	        </p:selectOneRadio>
+	        </p:fieldset>    
+	        
+	        
+	        	<p:fieldset id="eChar" legend="Event Characteristics" style="height:150px" styleClass="divwidth200px">
+	        	<h:panelGrid columns="2">
+				<h:selectBooleanCheckbox id="epl" value="#{createEventBackingBean.m_bExcludeEventPopupList}" />
+	    		<h:outputLabel value="Do not include in Event Popup List" for="epl" />
+	    		<h:selectBooleanCheckbox id="gav" value="#{createEventBackingBean.m_bGenAmortizationVol}" disabled="#{createEventBackingBean.m_bLoaded}"
+	    			rendered="#{!createEventBackingBean.m_bolIsIPSUser}"/>
+	    		<h:outputLabel value="Generate Amortization Volumes" for="gav" rendered="#{!createEventBackingBean.m_bolIsIPSUser}"/>
+	    		<h:selectBooleanCheckbox id="e2event" value="#{createEventBackingBean.m_bE2event}" disabled="#{createEventBackingBean.m_bLoaded}"
+	    			rendered="#{!createEventBackingBean.m_bolIsIPSUser}"/>
+	    		<h:outputLabel value="This is an E2 Event" for="e2event" rendered="#{!createEventBackingBean.m_bolIsIPSUser}"/>
+	    		</h:panelGrid>	   
+	    		</p:fieldset>  
+			<p:fieldset id="beginEndDateFS" legend="Begin/ End Date" style="height:150px" styleClass="divwidth300px" rendered="#{(createEventBackingBean.m_strEventType eq 'MPCE' or createEventBackingBean.m_strEventType eq 'NMCE') and (!createEventBackingBean.m_bnewmodel)}" >
+	        	<h:panelGrid columns="3">
+	        		<p:outputLabel for="beginDateId" value="Begin Date" styleClass="required" />
+			        <p:inputMask id="beginDateId" style="width : 180px;" converterMessage="Begin Date is invalid"
+						value="#{createEventBackingBean.m_strBeginDate}" 
+						mask="9999-99-99 99:99:99"  disabled="#{createEventBackingBean.m_bLoaded}" >
+						<p:ajax event="blur" listener="#{createEventBackingBean.onBlurBeginEndDate('beginDateId')}" global="false"
+								process="@this" />
+					</p:inputMask>
+					<p:watermark id="beginDateWaterMark" for="beginDateId" value="    -  -  -   :  :  " />
+			        
+			        <p:outputLabel for="endDateId" value="End Date" styleClass="required" />
+			        <p:inputMask id="endDateId" style="width : 180px;" converterMessage="End Date is invalid"
+						value="#{createEventBackingBean.m_strEndDate}" 
+						mask="9999-99-99 99:99:99" disabled="#{createEventBackingBean.m_bLoaded}" >
+						<p:ajax event="blur" listener="#{createEventBackingBean.onBlurBeginEndDate('endDateId')}" global="false"
+								process="@this" />
+					</p:inputMask>
+					<p:watermark id="endDateWaterMark" for="endDateId" value="    -  -  -   :  :  " />
+					
+					<p:outputLabel for="dailyCostLoadDateId" value="Daily Cost Load Date"  rendered="#{createEventBackingBean.m_strDailyCostLoadDate ne ''}" />
+			        <p:inputMask id="dailyCostLoadDateId" style="width : 180px;"  rendered="#{createEventBackingBean.m_strDailyCostLoadDate ne ''}"
+						value="#{createEventBackingBean.m_strDailyCostLoadDate}" 
+						mask="9999-99-99 99:99:99" disabled="true" >
+					</p:inputMask>
+	        	</h:panelGrid>
+	        </p:fieldset>        
+	            
+	            
+        </h:panelGrid>
+    </p:panel>
+
+<h3 style="margin-top:0"></h3>
+
+    <p:tabView activeIndex="#{createEventBackingBean.tabActiveIndex}"  id="eventDetailTabView" dynamic="true">
+    <p:ajax event="tabChange" listener="#{createEventBackingBean.onTabChange}" immediate="true" update="eventCreationDetailsFormId:messages"/>
+
+        <p:tab title="Part Sources" disabled="#{((createEventBackingBean.m_strEventType eq 'BUCE' and createEventBackingBean.m_bLoaded ne 'true') or (createEventBackingBean.m_strPartSource eq 'PC' and createEventBackingBean.m_bLoaded ne 'true'))
+         or (createEventBackingBean.m_bLoaded eq 'true' and createEventBackingBean.m_strEventType eq 'BUCE' and createEventBackingBean.m_bolIsIPSUser)}">
+        <script>
+ $( document ).ready(function() {
+		 $("#table_div_availableeventsPart").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('availableeventsPart','eventCreationDetailsFormId\\:eventDetailTabView','availableeventsPart',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('availableeventsPart','eventCreationDetailsFormId\\:eventDetailTabView','availableeventsPart',10);
+		    }
+		});
+		
+		$("#table_div_selectedeventsPart").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('selectedeventsPart','eventCreationDetailsFormId\\:eventDetailTabView','selectedeventsPart',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('selectedeventsPart','eventCreationDetailsFormId\\:eventDetailTabView','selectedeventsPart',10);
+		    }
+		});
+		});
+ </script>
+        <h:panelGrid columns="4" columnClasses="topAligned,topAligned,centerAligned,topAligned" rendered="#{!createEventBackingBean.m_bolIsIPSUser}">
+        
+	     <h:panelGrid style="margin-right:10px">
+            <p:fieldset id="productfield" legend="Part Source" style="height: 115px !important;width:180px;">
+            	<p:selectOneRadio id="pSource" value="#{createEventBackingBean.m_strPartSource}" layout="grid" columns="1" tabindex="101">
+            	<p:ajax update="eventDetailTabView, eventCreationDetailsFormId:messages" listener="#{createEventBackingBean.handleEventPartSourceTypeChange}"/>
+		            <f:selectItem itemLabel="Target Summary" itemValue="TS" />
+		            <f:selectItem itemLabel="BOM Maturation System" itemValue="BM" />
+		            <f:selectItem itemLabel="Prior Event Within System" itemValue="PE" />
+		            <f:selectItem itemLabel="Copy Prior Event As Is" itemValue="PC" />
+        		</p:selectOneRadio>
+        	</p:fieldset>
+        	<h:panelGrid columns="2" rendered="#{!createEventBackingBean.m_bLoaded and !createEventBackingBean.m_bolIsIPSUser}">
+	        	<h:selectBooleanCheckbox id="convertCurrency" value="#{createEventBackingBean.m_bConvCurrForEvent}" tabindex="102"/>
+		    	<h:outputLabel value="Convert Currency for Event" for="convertCurrency" />
+	    	</h:panelGrid>
+	    	
+	    	
+       </h:panelGrid>
+	     
+	     	 
+            	<p:panel id="cavailableeventsPanel" header="Available Events" styleClass="datatablePickListPanelClass"
+            		rendered="#{!createEventBackingBean.m_bLoaded}">
+            	<p:remoteCommand name="updatePartSourceList" update="availableeventsPart"
+            		actionListener="#{createEventBackingBean.sortListener('PART_SOURCE')}" 
+            		oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:availableeventsPart' );"/>
+           		<div id="table_div_availableeventsPart">
+		        <p:dataTable id="availableeventsPart" var="events" value="#{createEventBackingBean.m_lAvailablePartEventList}" scrollable="true" scrollHeight="300" style="width:425px !important;"
+		        rows="100" paginator="true" styleClass="datatablePickListClass availableeventsPart" widgetVar="availableeventsPart"
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                selectionMode="single" liveResize="true"  
+				selection="#{createEventBackingBean.m_SAvailablePartEventSourceDVO}"
+				rowKey="#{events.m_nSourceID}" resizableColumns="true" filteredValue="#{createEventBackingBean.m_lAvailablePartEventListFltr}">
+		            <p:ajax event="rowDblselect"
+				listener="#{createEventBackingBean.onDoubleClickAddPartSource}" 
+				update="eventCreationDetailsFormId:eventDetailTabView:availableeventsPart, eventCreationDetailsFormId:eventDetailTabView:selectedeventsPart, 
+					eventCreationDetailsFormId:eventDetailTabView:availableeventscost, 	eventCreationDetailsFormId:eventDetailTabView:availableeventsInvestment,
+					eventCreationDetailsFormId:eventDetailTabView:selectedeventscost, eventCreationDetailsFormId:eventDetailTabView:selectedeventsInvestment, 
+					eventCreationDetailsFormId:beginEndDateFS, eventCreationDetailsFormId:messages"/>
+					<p:ajax event="sort" oncomplete="updatePartSourceList();" />
+					<p:ajax event="filter"  global="false"/>
+					
+		            <p:column headerText="Event Name" sortBy="#{events.m_strPriorEventName}" filterBy="#{events.m_strPriorEventName}" filterMatchMode="contains">
+		                <h:outputText value="#{events.m_strPriorEventName}" />
+		            </p:column>
+		 
+		            <p:column headerText="Rev" sortBy="#{events.m_nPriorEventRevision}">
+		                <h:outputText value="#{events.m_nPriorEventRevision}" />
+		            </p:column>
+		 
+		            <p:column headerText="Description" sortBy="#{events.m_strEventDesc}">
+		                <h:outputText value="#{events.m_strEventDesc}" />
+		            </p:column>           
+        		</p:dataTable>
+        		</div>
+        		
+        		
+    			</p:panel>            	
+            
+            
+            <h:panelGrid rendered="#{!createEventBackingBean.m_bLoaded}">
+            	<p:commandButton id="addPartSource" value="Add &gt;&gt;" action="#{createEventBackingBean.addPartSource}" ajax="true" 
+            	update="selectedeventsPart,availableeventsPart,eventCreationDetailsFormId:messages,
+            		eventCreationDetailsFormId:eventDetailTabView:availableeventscost, 	eventCreationDetailsFormId:eventDetailTabView:availableeventsInvestment,
+            		eventCreationDetailsFormId:beginEndDateFS,
+            		eventCreationDetailsFormId:eventDetailTabView:selectedeventscost, eventCreationDetailsFormId:eventDetailTabView:selectedeventsInvestment" 
+            	oncomplete="autoScroll('eventCreationDetailsFormId' , 'selectedeventsPart' );"/>
+				<p:commandButton id="deletePartSource" value="&lt;&lt; Remove" action="#{createEventBackingBean.deletePartSource}" ajax="true" 
+				update="selectedeventsPart,availableeventsPart,eventCreationDetailsFormId:messages,
+            		eventCreationDetailsFormId:eventDetailTabView:availableeventscost, 	eventCreationDetailsFormId:eventDetailTabView:availableeventsInvestment,
+            		eventCreationDetailsFormId:beginEndDateFS,
+            		eventCreationDetailsFormId:eventDetailTabView:selectedeventscost, eventCreationDetailsFormId:eventDetailTabView:selectedeventsInvestment"></p:commandButton>
+            				
+            </h:panelGrid>  
+            
+            
+            	<p:panel id="selectedeventsPartPanel" header="Selected Events" styleClass="datatablePickListPanelClass" >
+            	<p:remoteCommand name="updatePartSourceSelectedList" update="selectedeventsPart" 
+            		actionListener="#{createEventBackingBean.sortListener('PART_SOURCE_SELECTED')}" 
+            		oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedeventsPart' );"/>
+            	<div id="table_div_selectedeventsPart">
+		        <p:dataTable id="selectedeventsPart" var="selEvents" styleClass="datatablePickListClass selectedeventsPart" widgetVar="selectedeventsPart" scrollable="true" scrollHeight="310" style="#{createEventBackingBean.m_bLoaded ne 'true' ? 'width:425px !important;' : ''}"
+		        value="#{createEventBackingBean.m_lSelectedPartEventList}" rows="100" paginator="true" liveResize="true"  
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+		        resizableColumns="true" selectionMode="single" selection="#{createEventBackingBean.m_SelectedPartEventSourceDVO}" rowKey="#{selEvents.m_nSourceID}">
+		        <c:if test="#{!createEventBackingBean.m_bLoaded}"> 
+		        <!--<p:ajax event="rowDblselect"
+				listener="#{createEventBackingBean.onDoubleClickRemovePartSource}" 
+				update="eventCreationDetailsFormId:eventDetailTabView:availableeventsPart, eventCreationDetailsFormId:eventDetailTabView:selectedeventsPart, eventCreationDetailsFormId:messages,
+				eventCreationDetailsFormId:beginEndDateFS ,
+				eventCreationDetailsFormId:eventDetailTabView:availableeventscost, 	eventCreationDetailsFormId:eventDetailTabView:availableeventsInvestment,
+				eventCreationDetailsFormId:eventDetailTabView:selectedeventscost, eventCreationDetailsFormId:eventDetailTabView:selectedeventsInvestment"/>
+				--></c:if>
+				<p:ajax event="sort" oncomplete="updatePartSourceSelectedList();" />
+		            <p:column headerText="Seq" sortBy="#{selEvents.m_nSeqNumber}">
+		                <h:outputText value="#{selEvents.m_nSeqNumber}" />
+		            </p:column>
+ 
+		            <p:column headerText="Event Name" sortBy="#{selEvents.m_strPriorEventName}">
+		                <h:outputText value="#{selEvents.m_strPriorEventName}" />
+		            </p:column>
+		 
+		            <p:column headerText="Rev" sortBy="#{selEvents.m_nPriorEventRevision}">
+		                <h:outputText value="#{selEvents.m_nPriorEventRevision}" />
+		            </p:column>
+		 
+		            <p:column headerText="Description" sortBy="#{selEvents.m_strEventDesc}">
+		                <h:outputText value="#{selEvents.m_strEventDesc}" />
+		            </p:column>  
+		                       
+        		</p:dataTable>
+        		</div>
+    			</p:panel>            	
+            
+            
+	    </h:panelGrid>
+        
+        <h:panelGrid columns="3" columnClasses="topAligned,topAligned,centerAligned,topAligned" rendered="#{createEventBackingBean.m_bolIsIPSUser}" width="100%">
+	      	<h:panelGrid style="margin-right:10px">
+	    		 <p:fieldset id="productfieldIPS" legend="Part Source" style="height: 50px !important;width:180px;" rendered="#{createEventBackingBean.m_bolIsIPSUser}">
+            		<p:selectOneRadio id="pSourceIPS" value="#{createEventBackingBean.m_strPartSource}" layout="grid" columns="1" tabindex="101">
+            			<p:ajax update="eventDetailTabView, eventCreationDetailsFormId:messages" listener="#{createEventBackingBean.handleEventPartSourceTypeChange}"/>
+		           	 	<f:selectItem itemLabel="EOX/GPCS System " itemValue="EOX" />
+        			</p:selectOneRadio>
+        		</p:fieldset>
+            </h:panelGrid>
+            
+            <h:panelGrid id="cavailableMonthlyEventsPanelIPSPartSource" style="margin-top:20px;">
+            	<h:outputLabel value="Available Monthly Actual Events" styleClass="required" style="font-weight:bold;" />
+            	<p:selectOneMenu id="availableMonthlyEventIPSPartSource" styleClass="nonEditableDD dd200px" value="#{createEventBackingBean.m_strAvailableMonthlyEventsForIPS}" 
+		           				filter="true" filterMatchMode="startsWith" widgetVar="availableMonthlyEventIPSPartSource" 
+		           				disabled="#{createEventBackingBean.m_bLoaded}">
+		           				<p:ajax update="eventCreationDetailsFormId:eventDetailTabView:cavailableMonthlyEventsPanelIPSCostSource" >
+		           				</p:ajax>
+					<f:selectItems value="#{createEventBackingBean.m_hmpAvailableMonthlyEventsForIPS}" />
+				</p:selectOneMenu>
+            </h:panelGrid>
+            
+            <h:panelGrid id="cavailableIPSEventsEventsPanelIPSPartSource" style="margin-top:-10px;">
+            	<h:outputLabel value="Available Monthly IPS Events" styleClass="#{createEventBackingBean.mandatoryIPS}" style="font-weight:bold;" />
+            	<p:selectOneMenu id="availableIPSEventIPSPartSource" styleClass="nonEditableDD dd200px" value="#{createEventBackingBean.m_strAvailableIPSEventsForIPS}" 
+		           				filter="true" filterMatchMode="startsWith" widgetVar="availableMonthlyEventIPS" 
+		           				disabled="#{createEventBackingBean.m_bLoaded}">
+		           				<p:ajax update="eventCreationDetailsFormId:eventDetailTabView:cavailableIPSEventsEventsPanelIPSCostSource" />
+					<f:selectItems value="#{createEventBackingBean.m_hmpAvailableIPSEventsForIPS}" />
+				</p:selectOneMenu>
+            </h:panelGrid>
+            
+	     </h:panelGrid>
+            
+        </p:tab>
+        <p:tab title="Cost Source - New Model" rendered="#{(createEventBackingBean.m_strEventType eq 'MPCE' or createEventBackingBean.m_strEventType eq 'NMCE') and 
+        														(!createEventBackingBean.m_bnewmodel) and !createEventBackingBean.m_bolIsIPSUser}" >
+        <script>
+        	$( document ).ready(function() {
+				$("#table_div_availableEventsCostNewModel").keydown(function(event) {
+				    if (event.which === 38) {
+				        event.preventDefault();
+				        up('availableEventsCostSourceNewModel','eventCreationDetailsFormId\\:eventDetailTabView','availableEventsCostSourceNewModel',10);
+				    }
+				    if (event.which === 40) {
+				        event.preventDefault();
+				        down('availableEventsCostSourceNewModel','eventCreationDetailsFormId\\:eventDetailTabView','availableEventsCostSourceNewModel',10);
+				    }
+				});
+				
+				$("#table_div_selectedEventsCostNewModel").keydown(function(event) {
+				    if (event.which === 38) {
+				        event.preventDefault();
+				        up('selectedEventsCostNewModel','eventCreationDetailsFormId\\:eventDetailTabView','selectedEventsCostNewModel',10);
+				    }
+				    if (event.which === 40) {
+				        event.preventDefault();
+				        down('selectedEventsCostNewModel','eventCreationDetailsFormId\\:eventDetailTabView','selectedEventsCostNewModel',10);
+				    }
+				});
+			});
+        </script>
+        	<h:panelGrid columns="3" cellpadding="10" >
+        		<p:panel id="availableEventsCostSourceNewModelPanel" header="Available Event" styleClass="datatablePickListPanelLargeClass" 
+        			rendered="#{!createEventBackingBean.m_bLoaded}">
+        		<p:remoteCommand name="updateCostSourceNewModelList" actionListener="#{createEventBackingBean.sortListener('COST_SOURCE_NEW_MODEL')}" 
+	            		oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:availableEventsCostSourceNewModel' );" 
+	            		update="availableEventsCostSourceNewModel" />
+        		<div id="table_div_availableEventsCostNewModel">
+        			<p:dataTable id="availableEventsCostSourceNewModel" var="costSourceNewModel" value="#{createEventBackingBean.m_lAvailableCostSourceNewModelEventList}"  widgetVar="availableEventsCostSourceNewModel"
+					    styleClass="datatablePickListLargeClass" rows="100" paginator="true" scrollable="true" scrollHeight="300" style="width:515px !important;"
+					    rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+			            selectionMode="single"
+						selection="#{createEventBackingBean.m_SCostNewModelEventSourceDVO}"
+						rowKey="#{costSourceNewModel.m_nSourceID}" resizableColumns="true" filteredValue="#{createEventBackingBean.m_lAvailableCostSourceNewModelEventListFltr}"
+						liveResize="true"  >
+						
+						<p:ajax event="rowDblselect"
+							listener="#{createEventBackingBean.onDoubleClickAddCostSourceNewModel}" 
+							update="eventCreationDetailsFormId:eventDetailTabView:availableEventsCostSourceNewModel, 
+							eventCreationDetailsFormId:eventDetailTabView:selectedEventsCostNewModel, eventCreationDetailsFormId:messages"/>
+						
+						<p:ajax event="sort" oncomplete="updateCostSourceNewModelList();" />
+						<p:ajax event="filter"  global="false"/>
+						
+						<p:column headerText="Event Name" sortBy="#{costSourceNewModel.m_strPriorEventName}" filterBy="#{costSourceNewModel.m_strPriorEventName}" filterMatchMode="contains">
+			                <h:outputText value="#{costSourceNewModel.m_strPriorEventName}" />
+			            </p:column>
+			 
+			            <p:column headerText="Revision" sortBy="#{costSourceNewModel.m_nPriorEventRevision}">
+			                <h:outputText value="#{costSourceNewModel.m_nPriorEventRevision}" />
+			            </p:column>
+			 
+			            <p:column headerText="Description" sortBy="#{costSourceNewModel.m_strEventDesc}">
+			                <h:outputText value="#{costSourceNewModel.m_strEventDesc}" />
+			            </p:column>
+			            
+			            <p:column headerText="Loaded" sortBy="#{costSourceNewModel.m_strEventLoaded}">
+			                <h:outputText value="#{costSourceNewModel.m_strEventLoaded}" />
+			            </p:column>
+													
+        			</p:dataTable>
+        		</div>
+        		</p:panel>
+        		
+        		<h:panelGrid rendered="#{!createEventBackingBean.m_bLoaded}" >
+	            	<p:commandButton id="addCostSourceNewModel" value="Add &gt;&gt;" actionListener="#{createEventBackingBean.addCostSourceNewModel}" ajax="true"
+	            	 update="selectedEventsCostNewModel, availableEventsCostSourceNewModel, eventCreationDetailsFormId:messages"></p:commandButton>
+					<p:commandButton id="deleteCostSourceNewModel" value="&lt;&lt; Remove" action="#{createEventBackingBean.deleteCostSourceNewModel}" ajax="true" update="selectedEventsCostNewModel, eventCreationDetailsFormId:messages"></p:commandButton>
+	            </h:panelGrid> 
+        		
+        		<p:panel id="selectedEventsCostSourceNewModelPanel" header="Selected Events" styleClass="datatablePickListPanelLargeClass" >
+        		
+	        		<p:remoteCommand name="updateCostSourceNewModelSelectedList" 
+	        			actionListener="#{createEventBackingBean.sortListener('COST_SOURCE_SELECTED_NEW_MODEL')}" 
+	        			oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedEventsCostNewModel' );" update="selectedEventsCostNewModel" />
+	            	<div id="table_div_selectedEventsCostNewModel">	
+		        		<p:dataTable id="selectedEventsCostNewModel" var="selCostSourceNewModel" value="#{createEventBackingBean.m_lSelectedCostSourceNewModelEventList}" widgetVar="selectedEventsCostNewModel"
+					        styleClass="datatablePickListLargeClass"  rows="100" paginator="true" scrollable="true" scrollHeight="310" 
+					        style="#{createEventBackingBean.m_bLoaded ne 'true' ? 'width:515px !important;' : ''}"
+					        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}" 
+					        resizableColumns="true" liveResize="true" selectionMode="single" selection="#{createEventBackingBean.m_SelectedCostNewModelEventSourceDVO}" rowKey="#{selCostSourceNewModel.m_nSourceID}"><!--
+						    
+						    <p:ajax event="rowDblselect"
+								listener="#{createEventBackingBean.onDoubleClickRemoveCostSourceNewModel}" 
+								update="eventCreationDetailsFormId:eventDetailTabView:availableEventsCostSourceNewModel, 
+									eventCreationDetailsFormId:eventDetailTabView:selectedEventsCostNewModel, eventCreationDetailsFormId:messages"/>
+						    
+						    --><p:ajax event="sort" oncomplete="updateCostSourceNewModelSelectedList();" />
+						    
+						    <p:column headerText="Seq" sortBy="#{selCostSourceNewModel.m_nSeqNumber}">
+				                <h:outputText value="#{selCostSourceNewModel.m_nSeqNumber}" />
+				            </p:column>
+				 
+				            <p:column headerText="Event Name" sortBy="#{selCostSourceNewModel.m_strPriorEventName}">
+				                <h:outputText value="#{selCostSourceNewModel.m_strPriorEventName}" />
+				            </p:column>
+				 
+				            <p:column headerText="Rev" sortBy="#{selCostSourceNewModel.m_nPriorEventRevision}">
+				                <h:outputText value="#{selCostSourceNewModel.m_nPriorEventRevision}" />
+				            </p:column> 
+				            <p:column headerText="Description" sortBy="#{selCostSourceNewModel.m_strEventDesc}">
+				                <h:outputText value="#{selCostSourceNewModel.m_strEventDesc}" />
+				            </p:column>
+				            <p:column headerText="Loaded" sortBy="#{selCostSourceNewModel.m_strEventLoaded}">
+				                <h:outputText value="#{selCostSourceNewModel.m_strEventLoaded}" />
+				            </p:column>
+						    
+						</p:dataTable>
+        			</div>
+        		</p:panel>
+        	</h:panelGrid>
+        </p:tab>
+        <!--<p:tab title="Cost Sources" disabled="#{createEventBackingBean.m_strEventType eq 'BUCE'  and createEventBackingBean.m_bLoaded ne 'true' }">
+        -->
+        <p:tab title="Cost Sources" >
+        <script>
+ $( document ).ready(function() {
+		
+			$("#table_div_availableeventscost").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('availableeventscost','eventCreationDetailsFormId\\:eventDetailTabView','availableeventscost',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('availableeventscost','eventCreationDetailsFormId\\:eventDetailTabView','availableeventscost',10);
+		    }
+		});
+		
+			$("#table_div_selectedeventscost").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('selectedeventscost','eventCreationDetailsFormId\\:eventDetailTabView','selectedeventscost',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('selectedeventscost','eventCreationDetailsFormId\\:eventDetailTabView','selectedeventscost',10);
+		    }
+		});
+		
+			
+		
+		});
+ </script>
+            <h:panelGrid columns="4" cellpadding="10" rendered="#{!createEventBackingBean.m_bolIsIPSUser}" width="100%" 
+                columnClasses="#{createEventBackingBean.m_bLoaded ? 'costSourceCol3,costChangeReasonCol4' : ''}">
+                <h:panelGrid columns="2">  
+        		<h:selectBooleanCheckbox id="carryFwdPrevEvent" value="#{createEventBackingBean.m_bCarryFwdPrevEvent}" 
+        		rendered="#{createEventBackingBean.m_bLoaded}" disabled="#{createEventBackingBean.m_bLoaded}"/>
+	    		<h:outputLabel value="Carry Forward Previous Event Quote Cost" for="carryFwdPrevEvent" rendered="#{createEventBackingBean.m_bLoaded}"/>
+	        	</h:panelGrid>
+                
+            	<p:panel id="availableeventscostPanel" header="Available Event" rendered="#{!createEventBackingBean.m_bLoaded}"
+            		styleClass="datatablePickListPanelLargeClass" >
+            	<p:remoteCommand name="updateCostSourceList" update="availableeventscost" 
+            		actionListener="#{createEventBackingBean.sortListener('COST_SOURCE')}" oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:availableeventscost' );" />
+            	<div id="table_div_availableeventscost">
+		        <p:dataTable id="availableeventscost" var="costSource" value="#{createEventBackingBean.m_lAvailableCostEventList}"  widgetVar="availableeventscost"
+		        styleClass="datatablePickListLargeClass" rows="100" paginator="true" scrollable="true" scrollHeight="300" style="width:425px !important;"
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                selectionMode="single"
+				selection="#{createEventBackingBean.m_SAvailableCostEventSourceDVO}"
+				rowKey="#{costSource.m_nSourceID}" resizableColumns="true" filteredValue="#{createEventBackingBean.m_lAvailableCostEventListFltr}"
+				 liveResize="true"  >
+				<!--<p:ajax event="rowDblselect"
+				listener="#{createEventBackingBean.onDoubleClickAddCostSource}" 
+				update="eventCreationDetailsFormId:eventDetailTabView:availableeventscost,eventCreationDetailsFormId:beginEndDateFS, 
+				eventCreationDetailsFormId:eventDetailTabView:selectedeventscost, eventCreationDetailsFormId:messages"/>
+		        --><p:ajax event="sort" oncomplete="updateCostSourceList();" />
+		        <p:ajax event="filter"  global="false"/>
+		            <p:column headerText="Event Name" sortBy="#{costSource.m_strPriorEventName}" filterBy="#{costSource.m_strPriorEventName}" filterMatchMode="contains">
+		                <h:outputText value="#{costSource.m_strPriorEventName}" />
+		            </p:column>
+		 
+		            <p:column headerText="Rev" sortBy="#{costSource.m_nPriorEventRevision}">
+		                <h:outputText value="#{costSource.m_nPriorEventRevision}" />
+		            </p:column>
+		 
+		            <p:column headerText="Description" sortBy="#{costSource.m_strEventDesc}">
+		                <h:outputText value="#{costSource.m_strEventDesc}" />
+		            </p:column>              
+        		</p:dataTable>
+        		</div>
+    			</p:panel>          	
+            
+            
+            <h:panelGrid rendered="#{!createEventBackingBean.m_bLoaded}">
+            
+            	<p:commandButton id="addCostSource" value="Add &gt;&gt;" actionListener="#{createEventBackingBean.addCostSource}" ajax="true" disabled="#{createEventBackingBean.m_strEventType eq 'MPCE' }"
+            	 update="selectedeventscost, availableeventscost, eventCreationDetailsFormId:beginEndDateFS, eventCreationDetailsFormId:messages"></p:commandButton>
+				<p:commandButton id="deleteCostSource" value="&lt;&lt; Remove" action="#{createEventBackingBean.deleteCostSource}" ajax="true" disabled="#{createEventBackingBean.m_strEventType eq 'MPCE' }" update="selectedeventscost, eventCreationDetailsFormId:messages"></p:commandButton>
+            				
+            </h:panelGrid> 
+            
+	        	
+		    	<p:panel id="selectedeventscostPanel" header="Selected Events" styleClass="datatablePickListPanelLargeClass" >
+		    	<p:remoteCommand name="updateCostSourceSelectedList" update="selectedeventscost" 
+            		actionListener="#{createEventBackingBean.sortListener('COST_SOURCE_SELECTED')}" oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedeventscost' );" />
+            	<div id="table_div_selectedeventscost">
+		        <p:dataTable id="selectedeventscost" var="selCostSource" value="#{createEventBackingBean.m_lSelectedCostEventList}" widgetVar="selectedeventscost"
+		        styleClass="datatablePickListLargeClass"  rows="100" paginator="true" scrollable="true" scrollHeight="310" style="#{createEventBackingBean.m_bLoaded ne 'true' ? 'width:425px !important;' : ''}"
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}" 
+		        resizableColumns="true" liveResize="true" selectionMode="single" selection="#{createEventBackingBean.m_SelectedCostEventSourceDVO}" rowKey="#{selCostSource.m_nSourceID}">
+				<c:if test="#{createEventBackingBean.m_bLoaded}"> 
+				<!--<p:ajax event="rowDblselect"
+				listener="#{createEventBackingBean.onDoubleClickRemoveCostSource}" 
+				update="eventCreationDetailsFormId:eventDetailTabView:availableeventscost, eventCreationDetailsFormId:eventDetailTabView:selectedeventscost, eventCreationDetailsFormId:messages"/>
+				--></c:if>
+		        <p:ajax event="sort" oncomplete="updateCostSourceSelectedList();" />
+		            <p:column headerText="Seq" sortBy="#{selCostSource.m_nSeqNumber}">
+		                <h:outputText value="#{selCostSource.m_nSeqNumber}" />
+		            </p:column>
+		 
+		            <p:column headerText="Event Name" sortBy="#{selCostSource.m_strPriorEventName}">
+		                <h:outputText value="#{selCostSource.m_strPriorEventName}" />
+		            </p:column>
+		 
+		            <p:column headerText="Rev" sortBy="#{selCostSource.m_nPriorEventRevision}">
+		                <h:outputText value="#{selCostSource.m_nPriorEventRevision}" />
+		            </p:column> 
+		            <p:column headerText="Cat" sortBy="#{selCostSource.m_strCatCode}">
+		                <h:outputText value="#{selCostSource.m_strCatCode}" />
+		            </p:column> 
+		            <p:column headerText="Description" sortBy="#{selCostSource.m_strEventDesc}">
+		                <h:outputText value="#{selCostSource.m_strEventDesc}" />
+		            </p:column>           
+	       		</p:dataTable>
+	       		</div>
+   			</p:panel>
+            </h:panelGrid>
+            
+            <h:panelGrid columns="3" columnClasses="topAligned,topAligned,centerAligned,topAligned" rendered="#{createEventBackingBean.m_bolIsIPSUser}" width="100%">
+	      	
+            <h:panelGrid id="cavailableMonthlyEventsPanelIPSCostSource" style="margin-top:10px;border:none;">
+            	<h:outputLabel value="Available Monthly Actual Events" styleClass="required" style="font-weight:bold;" />
+            	<p:selectOneMenu id="availableMonthlyEventIPSCostSource" styleClass="nonEditableDD dd200px" value="#{createEventBackingBean.m_strAvailableMonthlyEventsForIPS}" 
+		           				filter="true" filterMatchMode="startsWith" widgetVar="availableMonthlyEventIPSCostSource" disabled="true">
+					<f:selectItems value="#{createEventBackingBean.m_hmpAvailableMonthlyEventsForIPS}" />
+				</p:selectOneMenu>
+            </h:panelGrid>
+            
+            <h:panelGrid id="cavailableIPSEventsEventsPanelIPSCostSource" style="margin-top:10px;border:none;">
+            	<h:outputLabel value="Available Monthly IPS Events" styleClass="#{createEventBackingBean.mandatoryIPS}" style="font-weight:bold;" />
+            	<p:selectOneMenu id="availableIPSEventIPSCostSource" styleClass="nonEditableDD dd200px" value="#{createEventBackingBean.m_strAvailableIPSEventsForIPS}" 
+		           				filter="true" filterMatchMode="startsWith" widgetVar="availableIPSEventIPSCostSource" disabled="true">
+					<f:selectItems value="#{createEventBackingBean.m_hmpAvailableIPSEventsForIPS}" />
+				</p:selectOneMenu>
+            </h:panelGrid>
+	     </h:panelGrid>
+        </p:tab>
+        <p:tab title="Investment Sources" disabled="#{(createEventBackingBean.m_strEventType eq 'BUCE'  and createEventBackingBean.m_bLoaded ne 'true') || createEventBackingBean.m_bolIsIPSUser}">
+            <script>
+ $( document ).ready(function() {
+			$("#table_div_availableeventsInvestment").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('availableeventsInvestment','eventCreationDetailsFormId\\:eventDetailTabView','availableeventsInvestment',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('availableeventsInvestment','eventCreationDetailsFormId\\:eventDetailTabView','availableeventsInvestment',10);
+		    }
+		});
+		
+		$("#table_div_selectedeventsInvestment").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('selectedeventsInvestment','eventCreationDetailsFormId\\:eventDetailTabView','selectedeventsInvestment',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('selectedeventsInvestment','eventCreationDetailsFormId\\:eventDetailTabView','selectedeventsInvestment',10);
+		    }
+		});
+		
+		});
+ </script>
+                <h:panelGrid columns="4" cellpadding="10"
+                columnClasses="#{createEventBackingBean.m_bLoaded ? 'investmentSourceCol,costChangeReasonCol4' : ''}">
+                
+                <p:panel id="availableeventsInvestmentPanel" header="Available Events" rendered="#{!createEventBackingBean.m_bLoaded}"
+                 styleClass="datatablePickListPanelLargeClass">
+                 <p:remoteCommand name="updateInvestmentSourceList" update="availableeventsInvestment" 
+            		actionListener="#{createEventBackingBean.sortListener('INVESTMENT_SOURCE')}" oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:availableeventsInvestment' );"/>
+            		<div tabindex="1" id="table_div_availableeventsInvestment">
+		        <p:dataTable id="availableeventsInvestment" var="invSource" value="#{createEventBackingBean.m_lAvailableInvestmentEventList}" widgetVar="availableeventsInvestment"
+		         styleClass="datatablePickListLargeClass" rows="100" paginator="true" scrollable="true" scrollHeight="300" style="width:425px !important;"
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+                         selectionMode="single"
+					selection="#{createEventBackingBean.m_SAvailableInvestmentEventSourceDVO}"
+					rowKey="#{invSource.m_nSourceID}" resizableColumns="true" liveResize="true" filteredValue="#{createEventBackingBean.m_lAvailableInvestmentEventListFltr}">
+					
+					<!--<p:ajax event="rowDblselect"
+				listener="#{createEventBackingBean.onDoubleClickAddInvestmentSource}" 
+				update="eventCreationDetailsFormId:eventDetailTabView:availableeventsInvestment, eventCreationDetailsFormId:eventDetailTabView:selectedeventsInvestment, eventCreationDetailsFormId:messages"/>
+		             --><p:ajax event="sort" oncomplete="updateInvestmentSourceList();" />
+		             <p:ajax event="filter"  global="false"/>
+		            <p:column headerText="Event Name" sortBy="#{invSource.m_strPriorEventName}" filterBy="#{invSource.m_strPriorEventName}" filterMatchMode="contains">
+		                <h:outputText value="#{invSource.m_strPriorEventName}" />
+		            </p:column>
+		 
+		            <p:column headerText="Rev" sortBy="#{invSource.m_nPriorEventRevision}">
+		                <h:outputText value="#{invSource.m_nPriorEventRevision}" />
+		            </p:column>
+		 
+		            <p:column headerText="Description" sortBy="#{invSource.m_strEventDesc}">
+		                <h:outputText value="#{invSource.m_strEventDesc}" />
+		            </p:column>           
+        		</p:dataTable>
+        		</div>
+    			</p:panel>
+            
+            <h:panelGrid rendered="#{!createEventBackingBean.m_bLoaded}">
+            
+            	<p:commandButton id="addInvestmentSource" value="Add &gt;&gt;" action="#{createEventBackingBean.addInvestmentSource}" ajax="true" disabled="true"
+            	 update="selectedeventsInvestment,availableeventsInvestment, eventCreationDetailsFormId:messages"></p:commandButton>
+				<p:commandButton id="deleteInvestmentSource" value="&lt;&lt; Remove" action="#{createEventBackingBean.deleteInvestmentSource}" ajax="true" disabled="true" update="selectedeventsInvestment, eventCreationDetailsFormId:messages"></p:commandButton>
+            				
+            </h:panelGrid>
+            <h:panelGrid columns="2" width="105%">  
+            <p:outputLabel for="paymetStartDate" value="Payment Start Date:" rendered="#{createEventBackingBean.m_bLoaded}"/>
+		        <p:calendar id="paymetStartDate" value="#{createEventBackingBean.m_datePhPayStartDate}" pattern="MM/dd/yyyy" mask="true" rendered="#{createEventBackingBean.m_bLoaded}"/>
+		        <p:outputLabel for="paymetEndDate" value="Payment End Date:" rendered="#{createEventBackingBean.m_bLoaded}"/>
+		        <p:calendar id="paymetEndDate"  value="#{createEventBackingBean.m_datePhPayEndDate}" pattern="MM/dd/yyyy" mask="true" rendered="#{createEventBackingBean.m_bLoaded}"/>
+		        </h:panelGrid>
+            	<p:panel id="selectedeventsInvestmentPanel" header="Selected Events"  styleClass="datatablePickListPanelLargeClass">
+            	<p:remoteCommand name="updateInvestmentSourceSelectedList" update="selectedeventsInvestment" 
+            		actionListener="#{createEventBackingBean.sortListener('INVESTMENT_SOURCE_SELECTED')}" oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedeventsInvestment' );"/>
+            		<div tabindex="1" id="table_div_selectedeventsInvestment">
+		        <p:dataTable id="selectedeventsInvestment" var="selInvSource" value="#{createEventBackingBean.m_lSelectedInvestmentEventList}" widgetVar="selectedeventsInvestment"
+		         styleClass="datatablePickListLargeClass" rows="100" paginator="true"  scrollable="true" scrollHeight="310" style="#{createEventBackingBean.m_bLoaded ne 'true' ? 'width:450px !important;' : ''}"
+		      rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}" resizableColumns="true" liveResize="true" selectionMode="single" selection="#{createEventBackingBean.m_SelectedInvestmentEventSourceDVO}" rowKey="#{selInvSource.m_nSourceID}">
+		          <p:ajax event="sort" oncomplete="updateInvestmentSourceSelectedList();" />
+ 				<!--<p:ajax event="rowDblselect"
+				listener="#{createEventBackingBean.onDoubleClickRemoveInvestmentSource}" 
+				update="eventCreationDetailsFormId:eventDetailTabView:availableeventsInvestment, eventCreationDetailsFormId:eventDetailTabView:selectedeventsInvestment, eventCreationDetailsFormId:messages"/>
+		            --><p:column headerText="Seq" sortBy="#{selInvSource.m_nSeqNumber}" style="width:30px;">
+		                <h:outputText value="#{selInvSource.m_nSeqNumber}" />
+		            </p:column>
+		 
+		            <p:column headerText="Event Name" sortBy="#{selInvSource.m_strPriorEventName}">
+		                <h:outputText value="#{selInvSource.m_strPriorEventName}" />
+		            </p:column>
+		            <p:column headerText="Rev" sortBy="#{selInvSource.m_nPriorEventRevision}">
+		                <h:outputText value="#{selInvSource.m_nPriorEventRevision}" />
+		            </p:column>
+		            <p:column headerText="Pri" sortBy="#{selInvSource.m_strPriEventSTGCode}">
+		                <h:outputText value="#{selInvSource.m_strPriEventSTGCode}" />
+		            </p:column>
+		            <p:column headerText="Inv" sortBy="#{selInvSource.m_strInvSTGCode}">
+		                <h:outputText value="#{selInvSource.m_strInvSTGCode}" />
+		            </p:column>
+		            <p:column headerText="Description" sortBy="#{selInvSource.m_strEventDesc}">
+		                <h:outputText value="#{selInvSource.m_strEventDesc}" />
+		            </p:column>
+		                       
+        		</p:dataTable>
+        		</div>
+    			</p:panel>
+                
+            </h:panelGrid>
+                
+            
+        </p:tab>
+		<p:tab title="Event Status" disabled="#{(createEventBackingBean.m_strEventType eq 'BUCE'  and createEventBackingBean.m_bLoaded ne 'true')|| createEventBackingBean.m_bolIsIPSUser}">
+			<script>
+ $( document ).ready(function() {
+		 $("#table_div_selectedevents9").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('selectedevents9','eventCreationDetailsFormId\\:eventDetailTabView','selectedevents9',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('selectedevents9','eventCreationDetailsFormId\\:eventDetailTabView','selectedevents9',10);
+		    }
+		});
+		
+		});
+ </script>
+			<h:panelGrid columns="1" cellpadding="10">
+				<p:remoteCommand name="updateEventStatusList" update="selectedevents9" 
+            		actionListener="#{createEventBackingBean.sortListener('EVENT_STATUS')}" 
+            		oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedevents9' );"/>
+            		
+<div tabindex="1" id="table_div_selectedevents9">
+				<p:dataTable id="selectedevents9" var="status" widgetVar="selectedevents9"
+					value="#{createEventBackingBean.m_lEventStatuslList}"
+					style="width:100%" rows="100" scrollable="true" scrollHeight="300" rowsPerPageTemplate="10,50,100"  paginator="true" 
+					paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+					selectionMode="single"
+					selection="#{createEventBackingBean.m_EventStatusDVO}"
+					rowKey="#{status.m_nRowKeyID}"
+					resizableColumns="true" liveResize="true">
+					<p:ajax event="sort" oncomplete="updateEventStatusList();" />
+					<p:column headerText="Activity" sortBy="#{status.m_strActivity}">
+						<h:outputText value="#{status.m_strActivity}" />
+					</p:column>
+					<p:column headerText="Date" sortBy="#{status.m_strDate}">
+						<h:outputText value="#{status.m_strDate}" />
+					</p:column>
+					<p:column headerText="User" rendered="#{!createEventBackingBean.m_bLoaded}" sortBy="#{status.m_strUser}">
+						<h:outputText value="#{status.m_strUser}" />
+					</p:column>
+
+				</p:dataTable>
+				</div>
+			</h:panelGrid>
+			<h:panelGrid columns="1" styleClass="buttonGridStyle" rendered="#{!createEventBackingBean.m_bLoaded}">
+		    	<h:panelGroup >
+				    <p:commandButton value="Schedule Load" id="scheduleLoad" actionListener="#{createEventBackingBean.scheduleLoad}" ajax="true" update="eventCreationDetailsFormId:messages"/>
+			   </h:panelGroup>
+		    </h:panelGrid>
+		    <h:panelGrid columns="1" styleClass="buttonGridStyle" rendered="#{createEventBackingBean.m_bLoaded}">
+		    	<h:panelGroup >
+				    <h:commandButton value="Archive" id="archive" disabled="true"/>
+				    <h:commandButton value="Recall" id="recall" disabled="true"/>
+			   </h:panelGroup>
+		    </h:panelGrid>
+		</p:tab>
+		<p:tab title="Cost Change Reasons" disabled="#{(createEventBackingBean.m_bCostChangeReasonFlag  and createEventBackingBean.m_bLoaded ne 'true' )|| createEventBackingBean.m_bolIsIPSUser }">
+            <script>
+ $( document ).ready(function() {
+		 $("#table_div_costChangeReasonDT").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('costChangeReasonDT','eventCreationDetailsFormId\\:eventDetailTabView','costChangeReasonDT',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('costChangeReasonDT','eventCreationDetailsFormId\\:eventDetailTabView','costChangeReasonDT',10);
+		    }
+		});
+		
+		});
+ </script>
+            <h:panelGrid columns="2" cellpadding="10" columnClasses="costChangeReasonCol1,costChangeReasonCol2">
+                <p:panel id="costChangeReasonPanel" header="" styleClass="datatablePickListPanelClass">
+                <p:remoteCommand name="updateCostChangeReasonsList" update="costChangeReasonDT" 
+            		actionListener="#{createEventBackingBean.sortListener('COST_CHANGE_REASON')}" 
+            		oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:costChangeReasonDT' );"/>
+                <div tabindex="1" id="table_div_costChangeReasonDT">
+                <p:dataTable id="costChangeReasonDT" var="ccr" widgetVar="costChangeReasonDT"
+					value="#{createEventBackingBean.m_lCostChangeReasonlList}"
+					rows="100" selectionMode="single"
+					selection="#{createEventBackingBean.m_CostChangeReasonSelectedDVO}"
+					rowKey="#{ccr.m_nRowKeyID}" paginator="true" scrollable="true" scrollHeight="300"
+					rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}" resizableColumns="true" liveResize="true" >
+					<p:ajax event="rowDblselect"  listener="#{createEventBackingBean.onDoubleClickCostChangeReason}" update=":addEditCostChangeReasonDlg, eventCreationDetailsFormId:messages"/>
+					<p:ajax event="sort" oncomplete="updateCostChangeReasonsList();" />
+					<p:column headerText="Cost Category" sortBy="#{ccr.m_strCostCategory}">
+						<h:outputText value="#{ccr.m_strCostCategory}" />
+					</p:column>
+					<p:column headerText="Priority" sortBy="#{ccr.m_strPriority}">
+						<h:outputText value="#{ccr.m_strPriority}" />
+					</p:column>
+					<p:column headerText="Cost Change Code" sortBy="#{ccr.m_strCostCategoryCode}">
+						<h:outputText value="#{ccr.m_strCostCategoryCode}" />
+					</p:column>
+					<p:column headerText="Description"  sortBy="#{ccr.m_strDescription}">
+						<h:outputText value="#{ccr.m_strDescription}" />
+					</p:column>
+
+				</p:dataTable>
+				</div>
+				<h:panelGrid columns="1" styleClass="buttonGridStyle">
+					<h:panelGroup>
+						
+						<p:commandButton value="Delete" id="deleteCostChangeReasonBtn" 
+						actionListener="#{createEventBackingBean.loadCostChangeReasonDlg('Delete')}" ajax="true" 
+						update="eventCreationDetailsFormId:confirmDialogCCR, eventCreationDetailsFormId:eventDetailTabView:costChangeReasonDT, eventCreationDetailsFormId:messages"
+						disabled="#{createEventBackingBean.m_bLoaded}"/>
+												
+						<p:commandButton  value="Details" id="detailsCostChangeReasonBtn"
+						update=":addEditCostChangeReasonDlg, eventCreationDetailsFormId:messages"
+						actionListener="#{createEventBackingBean.loadCostChangeReasonDlg('Details')}" />
+						<p:commandButton value="Add New" id="addNewCostChangeReasonBtn" 
+						actionListener="#{createEventBackingBean.loadCostChangeReasonDlg('AddNew')}"
+						update=":addEditCostChangeReasonDlg" oncomplete="PF('addEditCostChangeReasonDlg').show();"
+						disabled="#{createEventBackingBean.m_bLoaded}"/>
+					</h:panelGroup>
+				</h:panelGrid>
+						</p:panel>
+                <p:panel id="costChangeReasonDeletePanel" header="Delete Cost Changes" rendered="#{createEventBackingBean.m_bLoaded}" styleClass="datatablePickListPanelClass">
+                 <script>
+ $( document ).ready(function() {
+		 $("#table_div_deleteCostChangeReasonDT").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('deleteCostChangeReasonDT','eventCreationDetailsFormId\\:eventDetailTabView','deleteCostChangeReasonDT',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('deleteCostChangeReasonDT','eventCreationDetailsFormId\\:eventDetailTabView','deleteCostChangeReasonDT',10);
+		    }
+		});
+		
+		});
+ </script>
+                 <p:remoteCommand name="updateDeleteCostChangesList" update="deleteCostChangeReasonDT" 
+            		actionListener="#{createEventBackingBean.sortListener('DELETE_COST_CHANGES')}" 
+            		oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:deleteCostChangeReasonDT' );"/>
+                <h:panelGrid columns="2">
+                	<h:panelGroup>
+                		<h:outputText value="Cost Change Activity By Month"/>
+                	</h:panelGroup>
+                	<h:panelGroup>
+	                	
+                	</h:panelGroup>
+                	<h:panelGroup>
+                	<div tabindex="1" id="table_div_deleteCostChangeReasonDT">
+                		<p:dataTable id="deleteCostChangeReasonDT" var="ccr" widgetVar="deleteCostChangeReasonDT"
+						value="#{createEventBackingBean.m_lCostBegEffDateList}"
+						rows="100" selectionMode="single"
+						selection="#{createEventBackingBean.m_CostBegEffDateSelectedDVO}"
+						rowKey="#{ccr.m_nRowKeyID}" resizableColumns="true" liveResize="true"  scrollable="true" scrollHeight="300">
+						<p:ajax event="sort" oncomplete="updateDeleteCostChangesList();" />
+						<p:column headerText="Month" sortBy="#{ccr.m_dateCostBegEffDate}">
+							<h:outputText value="#{ccr.m_dateCostBegEffDate}">
+							<f:convertDateTime pattern="MM/yyyy" />
+							</h:outputText>
+						</p:column>
+						</p:dataTable>
+						</div>
+                	</h:panelGroup>
+                	<h:panelGroup>
+                		<h:outputText value="&gt;&gt; Remove"/>
+                		<p:commandButton value="Plan Firm" id="planFirm" actionListener="#{createEventBackingBean.deleteCostChangesAction('PlanFirm')}"  ajax="true"/>
+                		<p:commandButton value="Plan Potential" id="planPotential" actionListener="#{createEventBackingBean.deleteCostChangesAction('PlanPotential')}"  ajax="true" style="margin-top:5px;"/>
+                		<p:commandButton value="Goal" id="goal" actionListener="#{createEventBackingBean.deleteCostChangesAction('Goal')}"  ajax="true" style="margin-top:5px;"/>
+                		
+                		
+	                	
+                	</h:panelGroup>
+                </h:panelGrid>
+                
+                
+                </p:panel>
+            </h:panelGrid>
+            
+        </p:tab>
+        <p:tab title="Requested Applications" disabled="#{(createEventBackingBean.m_strEventType eq 'BUCE'  and createEventBackingBean.m_bLoaded ne 'true') || createEventBackingBean.m_bolIsIPSUser }">
+            <script>
+ $( document ).ready(function() {
+		 $("#table_div_selectedevents8").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('selectedevents8','eventCreationDetailsFormId\\:eventDetailTabView','selectedevents8',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('selectedevents8','eventCreationDetailsFormId\\:eventDetailTabView','selectedevents8',10);
+		    }
+		});
+		
+		});
+ </script>
+            	 <p:remoteCommand name="updateRequestedAppliactionsList" update="selectedevents8" 
+            		actionListener="#{createEventBackingBean.sortListener('REQUESTED_APPLICATIONS')}" 
+            		oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedevents8');"/>
+            	<div tabindex="1" id="table_div_selectedevents8">
+		        <p:dataTable id="selectedevents8" var="apps" value="#{createEventBackingBean.m_lRequestedApplList}" style="width:100%" 
+		        rows="100" paginator="true" widgetVar="selectedevents8"
+		        selection="#{createEventBackingBean.m_lRequestedApplToDeleteSelectedDVOList}" 
+		        rowKey="#{apps.m_nDVOId}" filteredValue="#{createEventBackingBean.m_lRequestedApplListFltr}" rowSelectMode="checkbox"
+		        paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}" resizableColumns="true" liveResize="true" 
+		        rowsPerPageTemplate="10,50,100"  scrollable="true" scrollHeight="300">
+		            <p:ajax event="rowDblselect" oncomplete="document.getElementById('eventCreationDetailsFormId:eventDetailTabView:details').click();"/>
+ 					<p:ajax event="sort" oncomplete="updateRequestedAppliactionsList();" />
+ 					<p:ajax event="filter"  global="false"/>
+ 					
+ 					<p:column selectionMode="multiple" style="width:10px;"/>
+ 					
+		            <p:column headerText="Plant" sortBy="#{apps.m_strPlant}" filterBy="#{apps.m_strPlant}" filterMatchMode="contains" >
+		                <h:outputText value="#{apps.m_strPlant}" />
+		            </p:column>
+		 
+		            <p:column headerText="Model" sortBy="#{apps.m_strModel}" filterBy="#{apps.m_strModel}" filterMatchMode="contains" >
+		                <h:outputText value="#{apps.m_strModel}" />
+		            </p:column>
+		 
+		            <p:column headerText="Type" sortBy="#{apps.m_strMTCType}" filterBy="#{apps.m_strMTCType}" filterMatchMode="contains" >
+		                <h:outputText value="#{apps.m_strMTCType}" />
+		            </p:column>
+		            
+		            <p:column headerText="Option" sortBy="#{apps.m_strMTCOption}">
+		                <h:outputText value="#{apps.m_strMTCOption}" />
+		            </p:column>   
+		            
+		            <p:column headerText="Color" sortBy="#{apps.m_strPartColorCode}">
+		                <h:outputText value="#{apps.m_strPartColorCode}" />
+		            </p:column>
+		            
+		            <p:column headerText="Prior Plant" sortBy="#{apps.m_strPrevTGTPTCode}">
+		                <h:outputText value="#{apps.m_strPrevTGTPTCode}" />
+		            </p:column>
+		                    
+		            <p:column headerText="Prior Model" sortBy="#{apps.m_strPrevTGTModCode}">
+		                <h:outputText value="#{apps.m_strPrevTGTModCode}" />
+		            </p:column>
+		            
+		            <p:column headerText="Prior Type" sortBy="#{apps.m_strPrevMTCType}">
+		                <h:outputText value="#{apps.m_strPrevMTCType}" />
+		            </p:column>
+		            
+		            <p:column headerText="Prior Option" sortBy="#{apps.m_strPrevMTCOption}">
+		                <h:outputText value="#{apps.m_strPrevMTCOption}" />
+		            </p:column>
+		            
+		            <p:column headerText="Prior Color" sortBy="#{apps.m_strPrevPTColorCode}">
+		                <h:outputText value="#{apps.m_strPrevPTColorCode}" />
+		            </p:column>        
+        		</p:dataTable>
+        		</div>
+    			            	
+    <p:draggable for="confirmDialogDeleteApp" />
+	<p:confirmDialog id="confirmDialogDeleteApp" message="Are you sure you want to delete this record ?"  
+	    		header="Confirm" severity="alert" widgetVar="confirmDialogDeleteApp" appendTo="@(body)"> 
+	    		<h:panelGrid columns="1" styleClass="buttonGridStyle" >
+		    	<h:panelGroup > 
+	    	<p:commandButton id="confirm" value="Yes" action="#{createEventBackingBean.deleteSelectedApplication}" oncomplete="PF('confirmDialogDeleteApp').hide();autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedevents8' );" 
+	    					 update="eventCreationDetailsFormId:eventDetailTabView:selectedevents8, eventCreationDetailsFormId:messages" ajax="true"/>
+	
+	      	<p:commandButton id="decline" value="No" onclick="PF('confirmDialogDeleteApp').hide();" />
+	      	</h:panelGroup>
+	      	</h:panelGrid>
+	</p:confirmDialog>
+	<p:draggable for="confirmDialogDeleteAllReqAppl" />
+    <p:confirmDialog id="confirmDialogDeleteAllReqAppl" message="Are you sure you need to proceed with Delete All applications ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogDeleteAllReqAppl">  
+    	<h:panelGrid columns="1" styleClass="buttonGridStyle" > 
+        <h:panelGroup >
+    		<p:commandButton id="confirmDeleteAllReqAppl" value="Yes" action="#{createEventBackingBean.deleteAllApplicationReqTab}" 
+    			onerror="PF('confirmDialogDeleteAllReqAppl').hide();" 
+    			oncomplete="PF('confirmDialogDeleteAllReqAppl').hide();autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedevents8' );" 
+	    		update="eventCreationDetailsFormId:eventDetailTabView:selectedevents8, eventCreationDetailsFormId:messages" ajax="true"/>
+
+      		<p:commandButton id="declineDeleteAllReqAppl" value="No" onclick="PF('confirmDialogDeleteAllReqAppl').hide();" />
+      	</h:panelGroup>
+      	</h:panelGrid>
+    </p:confirmDialog>
+    <p:draggable for="confirmDialogDeleteAllSeletedReqAppl" />
+    <p:confirmDialog id="confirmDialogDeleteAllSeletedReqAppl" message="You have selected Applications. Do you still like to proceed with Delete All Applications ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogDeleteAllSeletedReqAppl">  
+    	<h:panelGrid columns="1" styleClass="buttonGridStyle" > 
+        <h:panelGroup >
+    		<p:commandButton id="confirmDeleteAllSeletedReqAppl" value="Yes" action="#{createEventBackingBean.deleteAllApplicationReqTab}" 
+    			onerror="PF('confirmDialogDeleteAllSeletedReqAppl').hide();" 
+    			oncomplete="PF('confirmDialogDeleteAllSeletedReqAppl').hide();autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:selectedevents8' );" 
+	    		update="eventCreationDetailsFormId:eventDetailTabView:selectedevents8, eventCreationDetailsFormId:messages" ajax="true" />
+
+      		<p:commandButton id="declineDeleteAllSeletedReqAppl" value="No" onclick="PF('confirmDialogDeleteAllSeletedReqAppl').hide();" />
+      	</h:panelGroup>
+      	</h:panelGrid>
+    </p:confirmDialog>
+			<h:panelGrid columns="1" styleClass="buttonGridStyle" rendered="#{!createEventBackingBean.m_bLoaded}">
+		    	<h:panelGroup >
+				    <p:commandButton value="Delete" id="delete" actionListener="#{createEventBackingBean.deleteSelectedApplicationClicked}" ajax="true" disabled="#{createEventBackingBean.m_bFreezed}"/>
+				    <p:commandButton value="Delete All" id="deleteAll" actionListener="#{createEventBackingBean.deleteAllApplicationReqTabValidation}" ajax="true" disabled="#{createEventBackingBean.m_bFreezed}"/>
+				    <p:commandButton value="Load" id="load" action="#{createEventBackingBean.loadRequestedApplications}" ajax="true" disabled="#{createEventBackingBean.m_bFreezed}" />
+				    <p:commandButton value="Details" id="details" action="#{createEventBackingBean.openApplicationDetails}" ajax="true" disabled="#{createEventBackingBean.m_bFreezed}" update="eventCreationDetailsFormId:messages"/>
+				    <h:commandButton value="Add New" id="addnew" action="#{createEventBackingBean.addNewApplication}" disabled="#{createEventBackingBean.m_bFreezed}" />
+			   </h:panelGroup>
+		    </h:panelGrid>
+		    <h:panelGrid columns="1" styleClass="buttonGridStyle" rendered="#{createEventBackingBean.m_strEventType eq 'MPCE' and createEventBackingBean.m_bLoaded}">
+		    	<h:panelGroup >
+				    <p:commandButton value="Load" id="load1" action="#{createEventBackingBean.loadRequestedApplications}" ajax="true" 
+				    	disabled="#{createEventBackingBean.m_bFreezed}" />
+			   </h:panelGroup>
+		    </h:panelGrid>
+        
+        </p:tab>
+        <!-- <p:tab title="Budget Event" disabled="#{(createEventBackingBean.m_strEventType ne 'BUCE'  and createEventBackingBean.m_bLoaded ne 'true')||
+        (!createEventBackingBean.m_bolIsIPSUser and createEventBackingBean.m_strEventType eq 'BUCE')}">
+        -->
+        <p:tab title="Budget Event" disabled="#{(createEventBackingBean.m_strEventType ne 'BUCE'  and createEventBackingBean.m_bLoaded ne 'true') }">
+            <h:panelGrid columns="3" cellpadding="30"  rendered="#{!createEventBackingBean.m_bLoaded}">
+                <h:panelGroup>
+                <c:if test="#{createEventBackingBean.isM_bolIsIPSUser() eq 'true'}"> 
+                 <p:panel id="avlblActualEventsPanel" header="Previous IPS Actual Event" style="margin-bottom:10px;">
+                 <p:selectOneMenu id="avlblActualEvents"
+						value="#{createEventBackingBean.m_strAvailableActualEvents}" styleClass="nonEditableDD dd200px"
+						filter="true" filterMatchMode="startsWith" disabled="#{createEventBackingBean.m_bLoaded eq 'true' and createEventBackingBean.m_bolIsIPSUser}">
+						<f:selectItems value="#{createEventBackingBean.m_hmapAvailableActualEvents}" />
+					</p:selectOneMenu>
+					</p:panel>
+                </c:if>
+                <c:if test="#{createEventBackingBean.isM_bolIsIPSUser() eq 'false'}">
+                	<p:panel id="avlblActualEventsPanel" header="Previous Balanced Month Event" style="margin-bottom:10px;">
+	                <p:selectOneMenu id="avlblActualEvents"
+						value="#{createEventBackingBean.m_strAvailableActualEvents}" styleClass="nonEditableDD dd200px"
+						filter="true" filterMatchMode="startsWith">
+						<f:selectItems value="#{createEventBackingBean.m_hmapAvailableActualEvents}" />
+					</p:selectOneMenu>
+					</p:panel>
+				</c:if>
+                </h:panelGroup>
+                <h:panelGroup>
+	                <h:panelGrid columns="2" cellpadding="10">
+	                <p:outputLabel for="costEffDate" value="Cost Effective Date:" />
+		        <p:calendar id="costEffDate" showOn="button" value="#{createEventBackingBean.m_dateCostEffDate}" pattern="MM/dd/yyyy" mask="true"/>
+		        <p:outputLabel for="budgetEffDate" value="Budget Effective Date:" />
+		        <p:calendar id="budgetEffDate"  showOn="button" value="#{createEventBackingBean.m_dateBudgetEffDate}" pattern="MM/dd/yyyy" mask="true"/>
+		        <p:outputLabel for="monthInBudget" value="Month in Budget:" />
+		        <p:inputText id="monthInBudget" styleClass="inputBoxExtraLarge" value="#{createEventBackingBean.m_nBudgetMonth}" onkeypress="return validateNumericValue();" maxlength="2" style="width:20px;"/>
+	                </h:panelGrid>
+                </h:panelGroup>
+                <h:panelGroup>
+                <c:if test="#{createEventBackingBean.isM_bolIsIPSUser() eq 'true'}">
+                	<p:panel id="avlblBudgetEventsPanel" header="Available MPC Budget Event" style="margin-bottom:10px;">
+		                <p:selectOneMenu id="avlblBudgetEvents"
+							value="#{createEventBackingBean.m_strAvailableBudgetEvents}" styleClass="nonEditableDD dd200px"
+							filter="true" filterMatchMode="startsWith">
+							<f:selectItems value="#{createEventBackingBean.m_hmapAvailableBudgetEvents}" />
+						</p:selectOneMenu>
+					</p:panel>
+				</c:if>
+				<c:if test="#{createEventBackingBean.isM_bolIsIPSUser() eq 'false'}">
+                	<p:panel id="avlblBudgetEventsPanel" header="Previous Balanced Budget Event" style="margin-bottom:10px;">
+		                <p:selectOneMenu id="avlblBudgetEvents"
+							value="#{createEventBackingBean.m_strAvailableBudgetEvents}" styleClass="nonEditableDD dd200px"
+							filter="true" filterMatchMode="startsWith">
+							<f:selectItems value="#{createEventBackingBean.m_hmapAvailableBudgetEvents}" />
+						</p:selectOneMenu>
+					</p:panel>
+					</c:if>
+					<br />
+					<p:panel id="avlblIPSBudgetEventsPanel" header="Previous IPS Budget Event" style="margin-bottom:10px;"
+					rendered = "#{createEventBackingBean.isM_bolIsIPSUser()}" >
+	                 <p:selectOneMenu id="avlblIPSBudgetEvents"
+							value="#{createEventBackingBean.m_strAvailableIPSBudgetEvents}" styleClass="nonEditableDD dd200px"
+							filter="true" filterMatchMode="startsWith">
+							<f:selectItems value="#{createEventBackingBean.m_hmapAvailableIPSBudgetEvents}" />
+					</p:selectOneMenu>
+					</p:panel>
+                </h:panelGroup>
+                
+            </h:panelGrid>
+            <h:panelGrid columns="3" cellpadding="30"  rendered="#{createEventBackingBean.m_bLoaded and createEventBackingBean.m_bolIsIPSUser}">
+                <h:panelGroup>
+                <c:if test="#{createEventBackingBean.isM_bolIsIPSUser() eq 'true'}"> 
+                 <p:panel id="avlblActualEventsPanelIPSLoaded" header="Selected IPS Actual Event" style="margin-bottom:10px;">
+                 <p:selectOneMenu id="avlblActualEventsIPSLoaded"
+						value="#{createEventBackingBean.m_strAvailableActualEvents}" styleClass="nonEditableDD dd200px"
+						filter="true" filterMatchMode="startsWith" disabled="true">
+						<f:selectItems value="#{createEventBackingBean.m_hmapAvailableActualEvents}" />
+					</p:selectOneMenu>
+					</p:panel>
+                </c:if>
+                <c:if test="#{createEventBackingBean.isM_bolIsIPSUser() eq 'false'}">
+                	<p:panel id="avlblActualEventsPanelIPSLoaded" header="Previous Balanced Month Event" style="margin-bottom:10px;">
+	                <p:selectOneMenu id="avlblActualEventsIPSLoaded"
+						value="#{createEventBackingBean.m_strAvailableActualEvents}" styleClass="nonEditableDD dd200px"
+						filter="true" filterMatchMode="startsWith" disabled="true">
+						<f:selectItems value="#{createEventBackingBean.m_hmapAvailableActualEvents}" />
+					</p:selectOneMenu>
+					</p:panel>
+				</c:if>
+                </h:panelGroup>
+                <h:panelGroup>
+	                <h:panelGrid columns="2" cellpadding="10">
+	                <p:outputLabel for="costEffDateIPSLoaded" value="Cost Effective Date:" />
+		        <p:calendar id="costEffDateIPSLoaded" showOn="button" value="#{createEventBackingBean.m_dateCostEffDate}" pattern="MM/dd/yyyy" mask="true" disabled="true"/>
+		        <p:outputLabel for="budgetEffDateIPSLoaded" value="Budget Effective Date:" />
+		        <p:calendar id="budgetEffDateIPSLoaded"  showOn="button" value="#{createEventBackingBean.m_dateBudgetEffDate}" pattern="MM/dd/yyyy" mask="true" disabled="true"/>
+		        <p:outputLabel for="monthInBudgetIPSLoaded" value="Month in Budget:" />
+		        <p:inputText id="monthInBudgetIPSLoaded" styleClass="inputBoxExtraLarge" value="#{createEventBackingBean.m_nBudgetMonth}" onkeypress="return validateNumericValue();" maxlength="2" style="width:20px;" disabled="true"/>
+	                </h:panelGrid>
+                </h:panelGroup>
+                <h:panelGroup>
+                <c:if test="#{createEventBackingBean.isM_bolIsIPSUser() eq 'true'}">
+                	<p:panel id="avlblBudgetEventsPanelIPSLoaded" header="Selected MPC Budget Event" style="margin-bottom:10px;">
+		                <p:selectOneMenu id="avlblBudgetEventsIPSLoaded"
+							value="#{createEventBackingBean.m_strAvailableBudgetEvents}" styleClass="nonEditableDD dd200px"
+							filter="true" filterMatchMode="startsWith" disabled="true">
+							<f:selectItems value="#{createEventBackingBean.m_hmapAvailableBudgetEvents}" />
+						</p:selectOneMenu>
+					</p:panel>
+				</c:if>
+				<c:if test="#{createEventBackingBean.isM_bolIsIPSUser() eq 'false'}">
+                	<p:panel id="avlblBudgetEventsPanelIPSLoaded" header="Previous Balanced Budget Event" style="margin-bottom:10px;">
+		                <p:selectOneMenu id="avlblBudgetEventsIPSLoaded"
+							value="#{createEventBackingBean.m_strAvailableBudgetEvents}" styleClass="nonEditableDD dd200px"
+							filter="true" filterMatchMode="startsWith" disabled="true">
+							<f:selectItems value="#{createEventBackingBean.m_hmapAvailableBudgetEvents}" />
+						</p:selectOneMenu>
+					</p:panel>
+					</c:if>
+					<br />
+					<p:panel id="avlblIPSBudgetEventsPanelIPSLoaded" header="Selected IPS Budget Event" style="margin-bottom:10px;"
+					rendered = "#{createEventBackingBean.isM_bolIsIPSUser()}" >
+	                 <p:selectOneMenu id="avlblIPSBudgetEventsIPSLoaded"
+							value="#{createEventBackingBean.m_strAvailableIPSBudgetEvents}" styleClass="nonEditableDD dd200px"
+							filter="true" filterMatchMode="startsWith" disabled="true">
+							<f:selectItems value="#{createEventBackingBean.m_hmapAvailableIPSBudgetEvents}" />
+					</p:selectOneMenu>
+					</p:panel>
+                </h:panelGroup>
+                
+            </h:panelGrid>
+            <h:panelGrid columns="2" cellpadding="20"  rendered="#{createEventBackingBean.m_bLoaded and !createEventBackingBean.m_bolIsIPSUser}">
+            <h:panelGroup>
+            <h:panelGrid columns="1" cellpadding="3">
+            <h:outputLabel value="Selected Base Event" for="avlblActualEventsLbl"/>
+            
+					 <p:selectOneMenu id="avlblActualEventsLbl"
+						value="#{createEventBackingBean.m_strAvailableActualEvents}" styleClass="nonEditableDD dd200px"
+						filter="true" filterMatchMode="startsWith" disabled="true">
+						<f:selectItems value="#{createEventBackingBean.m_hmapAvailableActualEvents}" />
+					</p:selectOneMenu>
+					<h:outputLabel value="Selected FirmCost Source" for="avlblBudgetEventsLbl"/>
+            
+						<p:selectOneMenu id="avlblBudgetEventsLoadedDisabled" disabled="true"
+				value="#{createEventBackingBean.m_strAvailableBudgetEvents}" styleClass="nonEditableDD dd200px"
+				filter="true" filterMatchMode="startsWith">
+				<f:selectItems value="#{createEventBackingBean.m_hmapAvailableBudgetEvents}" />
+			</p:selectOneMenu>
+					</h:panelGrid>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{createEventBackingBean.m_strEventType eq 'BUCE'}">
+	                <h:panelGrid columns="2" cellpadding="3">
+	                <p:outputLabel for="costEffDateLbl" value="Cost Effective Date:" />
+		        <p:calendar id="costEffDateLbl" showOn="button" value="#{createEventBackingBean.m_dateCostEffDate}" pattern="MM/dd/yyyy" mask="true" disabled="true"/>
+		        <p:outputLabel for="budgetEffDateLbl" value="Budget Effective Date:" />
+		        <p:calendar id="budgetEffDateLbl"  showOn="button" value="#{createEventBackingBean.m_dateBudgetEffDate}" pattern="MM/dd/yyyy" mask="true" disabled="true"/>
+		        <p:outputLabel for="monthInBudgetLbl" value="Month in Budget:" />
+		        <p:inputText id="monthInBudgetLbl" styleClass="inputBoxExtraLarge" value="#{createEventBackingBean.m_nBudgetMonth}" disabled="true"/>
+	                </h:panelGrid>
+                </h:panelGroup>
+            </h:panelGrid>
+        </p:tab>
+        <p:tab title="Event Security" rendered="#{(!createEventBackingBean.m_bIsCreateEvent and createEventBackingBean.m_bLoaded) || (!createEventBackingBean.m_bIsCreateEvent and createEventBackingBean.m_bLoaded and createEventBackingBean.m_bolIsIPSUser)}">
+        <script>
+ $( document ).ready(function() {
+		 $("#table_div_dataEntryUnFrozen").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('dataEntryUnFrozen','eventCreationDetailsFormId\\:eventDetailTabView','dataEntryUnFrozen',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('dataEntryUnFrozen','eventCreationDetailsFormId\\:eventDetailTabView','dataEntryUnFrozen',10);
+		    }
+		});
+	
+$("#table_div_dataEntryFrozen").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('dataEntryFrozen','eventCreationDetailsFormId\\:eventDetailTabView','dataEntryFrozen',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('dataEntryFrozen','eventCreationDetailsFormId\\:eventDetailTabView','dataEntryFrozen',10);
+		    }
+		});	
+		});
+ </script>
+    		<h:panelGrid columns="3" columnClasses="topAligned,centerAligned,topAligned">
+            <p:panel id="dataEntryUnFrozenPanel" header="Data Entry UnFrozen for:" styleClass="datatablePickListPanelClass">
+            	<p:remoteCommand name="updateDataEntryUnfrozenList" update="dataEntryUnFrozen" actionListener="#{createEventBackingBean.sortListener('DATA_ENTRY_UNFROZEN')}" 
+            	oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:dataEntryUnFrozen');"/>
+		        <div tabindex="1" id="table_div_dataEntryUnFrozen">
+		        <p:dataTable id="dataEntryUnFrozen" var="dataEntryUnFrozen" value="#{createEventBackingBean.m_lDataEntryUnFrozenList}"  widgetVar="dataEntryUnFrozen"
+		        rows="100" paginator="true" styleClass="datatablePickListClass" rowKey="#{dataEntryUnFrozen.m_strKey}" resizableColumns="true" liveResize="true" 
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}" scrollable="true" scrollHeight="300"
+                selectionMode="single" selection="#{createEventBackingBean.addDataEntry}" >
+                <p:ajax event="rowDblselect"
+				listener="#{createEventBackingBean.onDataEntryTransfer('Add')}" 
+				update="dataEntryUnFrozen,eventCreationDetailsFormId:eventDetailTabView:dataEntryFrozen,eventCreationDetailsFormId:messages
+						,eventCreationDetailsFormId:eventDesc, eventCreationDetailsFormId:beginDateId, eventCreationDetailsFormId:endDateId"/>
+		        <p:ajax event="sort" oncomplete="updateDataEntryUnfrozenList();" />
+		            <p:column headerText="Description" sortBy="#{dataEntryUnFrozen.m_objValue}" >
+		                <h:outputText value="#{dataEntryUnFrozen.m_objValue}" />
+		            </p:column>		           
+        		</p:dataTable>  
+        		</div>     		
+    			</p:panel>            	
+                       
+            <h:panelGrid >
+            	<p:commandButton id="addEventSecurity" value="Add &gt;&gt;" action="#{createEventBackingBean.onDataEntryTransfer('Add')}" ajax="true" 
+            	update="dataEntryUnFrozen,dataEntryFrozen,eventCreationDetailsFormId:messages,eventCreationDetailsFormId:eventDesc,
+            			eventCreationDetailsFormId:beginDateId, eventCreationDetailsFormId:endDateId"
+            	oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:dataEntryFrozen');"/>
+				<p:commandButton id="deleteEventSecurity" value="&lt;&lt; Remove" action="#{createEventBackingBean.onDataEntryTransfer('Remove')}" ajax="true" 
+				update="dataEntryUnFrozen,dataEntryFrozen,eventCreationDetailsFormId:messages,eventCreationDetailsFormId:eventDesc, 
+						eventCreationDetailsFormId:beginDateId, eventCreationDetailsFormId:endDateId"></p:commandButton>         				
+            </h:panelGrid>  
+                       
+           	<p:panel id="dataEntryFrozenPanel" header="Data Entry Frozen for:" styleClass="datatablePickListPanelClass" >
+
+           		<p:remoteCommand name="updateDataEntryFrozenList" update="dataEntryFrozen" actionListener="#{createEventBackingBean.sortListener('DATA_ENTRY_FROZEN')}" 
+           		oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:dataEntryFrozen');"/>
+		        <div tabindex="1" id="table_div_dataEntryFrozen">
+		        <p:dataTable id="dataEntryFrozen" var="dataEntryFrozen" styleClass="datatablePickListClass" widgetVar="dataEntryFrozen"
+		        value="#{createEventBackingBean.m_lDataEntryFrozenList}" rows="100" paginator="true" rowKey="#{dataEntryFrozen.m_strKey}"  scrollable="true" scrollHeight="300"
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}"
+		        resizableColumns="true" liveResize="true"  selection="#{createEventBackingBean.removeDataEntry}" selectionMode="single" >
+		        <p:ajax event="rowDblselect"
+				listener="#{createEventBackingBean.onDataEntryTransfer('Remove')}" update="eventCreationDetailsFormId:eventDetailTabView:dataEntryUnFrozen,dataEntryFrozen,eventCreationDetailsFormId:messages"/>
+		        <p:ajax event="sort" oncomplete="updateDataEntryFrozenList();" />
+		            <p:column headerText="Description" sortBy="#{dataEntryFrozen.m_objValue}">
+		                <h:outputText value="#{dataEntryFrozen.m_objValue}" />
+		            </p:column>
+        		</p:dataTable>
+        		</div>
+    			</p:panel>
+    			</h:panelGrid>
+        </p:tab>
+        
+        <p:tab title="Exchange Rates" rendered="#{!createEventBackingBean.m_bIsCreateEvent and createEventBackingBean.m_bLoaded and !createEventBackingBean.m_bolIsIPSUser}">
+        <script>
+ $( document ).ready(function() {
+		 $("#table_div_exchngeRateDataTbl").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('exchngeRateDataTbl','eventCreationDetailsFormId\\:eventDetailTabView','exchngeRateDataTbl',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('exchngeRateDataTbl','eventCreationDetailsFormId\\:eventDetailTabView','exchngeRateDataTbl',10);
+		    }
+		});
+		});
+ </script>
+        	<p:remoteCommand name="updateExchangeRateList" update="exchngeRateDataTbl" actionListener="#{createEventBackingBean.sortListener('EXCHANGE_RATE')}" 
+        	oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:exchngeRateDataTbl');"/>
+            <div tabindex="1" id="table_div_exchngeRateDataTbl">
+            <p:dataTable id="exchngeRateDataTbl" var="rate" value="#{createEventBackingBean.m_arlExcRateList}" style="width:100%"  widgetVar="exchngeRateDataTbl"
+		        rows="100" paginator="true"  scrollable="true" scrollHeight="300"
+		        selectionMode="single" selection="#{createEventBackingBean.m_selectedExchngRate}" rowKey="#{rate.m_strExchngRateKey}"
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}" resizableColumns="true" liveResize="true" >
+				<p:ajax event="rowDblselect"  listener="#{createEventBackingBean.onDoubleClickExchangeRateReason}" 
+				update=":addEditExchngRateDlg, eventCreationDetailsFormId:messages" oncomplete="PF('addEditExchngRateDlg').show();"/>
+				<p:ajax event="sort" oncomplete="updateExchangeRateList();" />
+		 			<p:column headerText="From Currency" sortBy="#{rate.m_strFromCurrency}">
+		                <h:outputText value="#{rate.m_strFromCurrency}" />
+		            </p:column>
+		            
+		            <p:column headerText="To Currency" sortBy="#{rate.m_strToCurrency}">
+		                <h:outputText value="#{rate.m_strToCurrency}" />
+		            </p:column>
+		 
+		            <p:column headerText="Exchange Rate" sortBy="#{rate.m_strExchangeRate}">
+		                <h:outputText value="#{rate.m_strExchangeRate}" />
+		            </p:column>
+        		</p:dataTable>
+        		</div>
+
+			<h:panelGrid columns="1" styleClass="buttonGridStyle" >
+		    	<h:panelGroup >
+			    <p:commandButton value="Details" id="detailsRate" action="#{createEventBackingBean.showAddUpdateDialog('Detail')}" 
+			    	update=":addEditExchngRateDlg" oncomplete="PF('addEditExchngRateDlg').show();" />
+			    <p:commandButton value="Add New" id="addnewRate" action="#{createEventBackingBean.showAddUpdateDialog('Add')}" 
+			    	update=":addEditExchngRateDlg" oncomplete="PF('addEditExchngRateDlg').show();">
+			    	<p:ajax update=":addEditExchngRateDlg" resetValues="true" />
+			    </p:commandButton>
+			    </h:panelGroup>
+		    </h:panelGrid>
+        </p:tab>
+        <p:tab title="Frame-Engine-Mission Links" rendered="#{!createEventBackingBean.m_bIsCreateEvent and createEventBackingBean.m_bLoaded and !createEventBackingBean.m_bolIsIPSUser}" disabled="#{!createEventBackingBean.m_bFEMLinkEnableFlag}">
+            <script>
+ $( document ).ready(function() {
+		 $("#table_div_FEMLinkDatatable").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('FEMLinkDatatable','eventCreationDetailsFormId\\:eventDetailTabView','FEMLinkDatatable',10);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('FEMLinkDatatable','eventCreationDetailsFormId\\:eventDetailTabView','FEMLinkDatatable',10);
+		    }
+		});
+		});
+ </script>
+            <p:remoteCommand name="updateFrameEngineMissionList" update="FEMLinkDatatable" actionListener="#{createEventBackingBean.sortListener('FRAME_ENGINE_MISSION')}" 
+            oncomplete="autoScroll('eventCreationDetailsFormId','eventDetailTabView\\:FEMLinkDatatable');"/>
+            <div tabindex="1" id="table_div_FEMLinkDatatable">
+            <p:dataTable id="FEMLinkDatatable" var="FEM" value="#{createEventBackingBean.m_arlFEMList}" style="width:100%"  widgetVar="FEMLinkDatatable"
+		        rows="100" paginator="true"  scrollable="true" scrollHeight="300"
+		        selectionMode="single" selection="#{createEventBackingBean.m_selectedFEMLink}" rowKey="#{FEM.m_strFEMKey}"
+		        rowsPerPageTemplate="10,50,100" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}  {RowsPerPageDropdown}" resizableColumns="true" liveResize="true"  >
+		        <p:ajax event="rowDblselect" oncomplete="document.getElementById('eventCreationDetailsFormId:eventDetailTabView:detailsFEM').click();"/>
+		        <p:ajax event="sort" oncomplete="updateFrameEngineMissionList();" />
+		            <p:column headerText="F_Plant" sortBy="#{FEM.m_FrameMTO.m_strPlant}">
+		                <h:outputText value="#{FEM.m_FrameMTO.m_strPlant}" />
+		            </p:column>
+		 
+		            <p:column headerText="F_Model" sortBy="#{FEM.m_FrameMTO.m_strModel}">
+		                <h:outputText value="#{FEM.m_FrameMTO.m_strModel}" />
+		            </p:column>
+		 
+		            <p:column headerText="F_Type" sortBy="#{FEM.m_FrameMTO.m_strType}">
+		                <h:outputText value="#{FEM.m_FrameMTO.m_strType}" />
+		            </p:column>
+		            
+		            <p:column headerText="F_Option" sortBy="#{FEM.m_FrameMTO.m_strOption}">
+		                <h:outputText value="#{FEM.m_FrameMTO.m_strOption}" />
+		            </p:column>
+		             
+		            <p:column headerText="E_Plant" sortBy="#{FEM.m_EngineMTO.m_strPlant}">
+		                <h:outputText value="#{FEM.m_EngineMTO.m_strPlant}" />
+		            </p:column>
+		 
+		            <p:column headerText="E_Model" sortBy="#{FEM.m_EngineMTO.m_strModel}">
+		                <h:outputText value="#{FEM.m_EngineMTO.m_strModel}" />
+		            </p:column>
+		 
+		            <p:column headerText="E_Type" sortBy="#{FEM.m_EngineMTO.m_strType}">
+		                <h:outputText value="#{FEM.m_EngineMTO.m_strType}" />
+		            </p:column>
+		            
+		            <p:column headerText="E_Option" sortBy="#{FEM.m_EngineMTO.m_strOption}">
+		                <h:outputText value="#{FEM.m_EngineMTO.m_strOption}" />
+		            </p:column> 
+		            
+		            <p:column headerText="M_Plant" sortBy="#{FEM.m_MissionMTO.m_strPlant}">
+		                <h:outputText value="#{FEM.m_MissionMTO.m_strPlant}" />
+		            </p:column>
+		 
+		            <p:column headerText="M_Model" sortBy="#{FEM.m_MissionMTO.m_strModel}">
+		                <h:outputText value="#{FEM.m_MissionMTO.m_strModel}" />
+		            </p:column>
+		 
+		            <p:column headerText="M_Type" sortBy="#{FEM.m_MissionMTO.m_strType}">
+		                <h:outputText value="#{FEM.m_MissionMTO.m_strType}" />
+		            </p:column>
+		            
+		            <p:column headerText="M_Option" sortBy="#{FEM.m_MissionMTO.m_strOption}">
+		                <h:outputText value="#{FEM.m_MissionMTO.m_strOption}" />
+		            </p:column>   
+		            
+		            <p:column headerText="Event Name" rendered="false">
+		                <h:outputText value="#{FEM.m_strEventName}" />
+		            </p:column>
+		            
+		            <p:column headerText="Revision Number" rendered="false">
+		                <h:outputText value="#{FEM.m_intRevisionNo}" />
+		            </p:column>        
+        		</p:dataTable>
+        		</div>
+
+			<h:panelGrid columns="1" styleClass="buttonGridStyle" >
+		    	<h:panelGroup >
+			    <p:commandButton value="Delete" id="deleteFEM" action="#{createEventBackingBean.displayConfirmDialog('DeleteFromDetails')}" 
+			    update="FEMLinkDatatable , eventCreationDetailsFormId:messages " ajax="true"/>
+			    <p:commandButton value="Details" id="detailsFEM"  action="#{createEventBackingBean.showAddUpdateFEMLink('Detail')}" ajax="true"/>
+			    <p:commandButton value="Add New" id="addnewFEM" action="#{createEventBackingBean.showAddUpdateFEMLink('AddNew')}" ajax="true"/>
+		    </h:panelGroup>
+		    </h:panelGrid>
+        </p:tab>
+        
+    </p:tabView>
+    <p:confirmDialog id="confirmDialogAddEventDelete" message="Are you sure you want to delete the record ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogAddEventDelete" resizable="false">  
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+	<h:panelGroup >
+    	<p:commandButton id="confirmAddEventDelete" value="Yes" action="#{createEventBackingBean.performEventActivity}" oncomplete="PF('confirmDialogAddEventDelete').hide();" immediate="true" update="messages"/>
+
+      	<p:commandButton id="declineAddEventDelete" value="No" onclick="PF('confirmDialogAddEventDelete').hide()" />
+    </h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogOkApplyEndDateChanged" />
+    <p:confirmDialog id="confirmDialogOkApplyEndDateChanged" message="End Date has not been modified. Are you sure you want to proceed ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogOkApplyEndDateChanged" resizable="false">  
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+	<h:panelGroup >
+    	<p:commandButton id="confirmOkApplyEndDateChanged" value="Yes" 
+    		action="#{createEventBackingBean.validateDuplicateMTOs('END_DATE_DIALOG')}" oncomplete="PF('confirmDialogOkApplyEndDateChanged').hide();" />
+
+      	<p:commandButton id="declineOkApplyEndDateChanged" value="No" onclick="PF('confirmDialogOkApplyEndDateChanged').hide()" />
+    </h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogOkApplyUpdateEndDateChanged" />
+    <p:confirmDialog id="confirmDialogOkApplyUpdateEndDateChanged" message="End Date has not been modified. Are you sure you want to proceed ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogOkApplyUpdateEndDateChanged" resizable="false">  
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+	<h:panelGroup >
+    	<p:commandButton id="confirmOkApplyUpdateEndDateChanged" value="Yes"  
+    		action="#{createEventBackingBean.validateDuplicateMTOs('END_DATE_DIALOG')}" oncomplete="PF('confirmDialogOkApplyUpdateEndDateChanged').hide();" />
+
+      	<p:commandButton id="declineOkApplyUpdateEndDateChanged" value="No" onclick="PF('confirmDialogOkApplyUpdateEndDateChanged').hide()" />
+    </h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogOkApplyDuplicateMTOs" />
+    <p:confirmDialog id="confirmDialogOkApplyDuplicateMTOs" message="Duplicate MTOs exists in the applications selected, do you still want to proceed with event creation ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogOkApplyDuplicateMTOs" resizable="false">  
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+	<h:panelGroup >
+    	<p:commandButton id="confirmOkApplyDuplicateMTOs" value="Yes" onclick="PF('confirmDialogOkApplyDuplicateMTOs').hide();PF('confirmDialogAddEventOkApplyIsCreateEvent').show();" />
+
+      	<p:commandButton id="declineOkApplyDuplicateMTOs" value="No" onclick="PF('confirmDialogOkApplyDuplicateMTOs').hide()" />
+    </h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogOkApplyUpdateDuplicateMTOs" />
+    <p:confirmDialog id="confirmDialogOkApplyUpdateDuplicateMTOs" message="Duplicate MTOs exists in the applications selected, do you still want to proceed with event updation ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogOkApplyUpdateDuplicateMTOs" resizable="false">  
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+	<h:panelGroup >
+    	<p:commandButton id="confirmOkApplyUpdateDuplicateMTOs" value="Yes" onclick="PF('confirmDialogOkApplyUpdateDuplicateMTOs').hide();PF('confirmDialogAddEventOkApply').show();" />
+
+      	<p:commandButton id="declineOkApplyUpdateDuplicateMTOs" value="No" onclick="PF('confirmDialogOkApplyUpdateDuplicateMTOs').hide()" />
+    </h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogAddEventOkApplyIsCreateEvent" />
+    <p:confirmDialog id="confirmDialogAddEventOkApplyIsCreateEvent" message="Are you sure you want to add this record ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogAddEventOkApplyIsCreateEvent" resizable="false">  
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+	<h:panelGroup >
+    	<p:commandButton id="confirmAddEventOkApplyIsCreateEvent" value="Yes" action="#{createEventBackingBean.performEventActivity}" oncomplete="PF('confirmDialogAddEventOkApplyIsCreateEvent').hide();" immediate="true" update="messages"/>
+
+      	<p:commandButton id="declineAddEventOkApplyIsCreateEvent" value="No" onclick="PF('confirmDialogAddEventOkApplyIsCreateEvent').hide()" />
+    </h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogAddEventOkApply" />
+    <p:confirmDialog id="confirmDialogAddEventOkApply" message="Are you sure you want to update this record ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogAddEventOkApply" resizable="false">  
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+	<h:panelGroup >
+    	<p:commandButton id="confirmAddEventOkApply" value="Yes" action="#{createEventBackingBean.performEventActivity}" oncomplete="PF('confirmDialogAddEventOkApply').hide();" immediate="true" update="messages"/>
+
+      	<p:commandButton id="declineAddEventOkApply" value="No" onclick="PF('confirmDialogAddEventOkApply').hide()" />
+    </h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogAddEventCancel" />
+    <p:confirmDialog id="confirmDialogAddEventCancel" message="Are you sure you want to cancel ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogAddEventCancel" resizable="false">  
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+	<h:panelGroup >
+    	<p:commandButton id="confirmAddEventCancel" value="Yes" action="#{createEventBackingBean.performEventActivity}" oncomplete="PF('confirmDialogAddEventCancel').hide();" immediate="true" update="messages"/>
+
+      	<p:commandButton id="declineAddEventCancel" value="No" onclick="PF('confirmDialogAddEventCancel').hide()" />
+    </h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogFEM" />
+    <p:confirmDialog id="confirmDialogFEM" message="Are you sure you want to delete the record"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogFEM">
+    		<h:panelGrid columns="1" styleClass="buttonGridStyle" >
+		    	<h:panelGroup >  
+    	<p:commandButton id="confirmFEM" value="Yes" action="#{createEventBackingBean.executeFEMAction}" 
+    	oncomplete="PF('confirmDialogFEM').hide();" onerror="PF('confirmDialogFEM').hide();" />
+
+      	<p:commandButton id="declineFEM" value="No" onclick="PF('confirmDialogFEM').hide();" />
+      	</h:panelGroup>
+      	</h:panelGrid>
+    </p:confirmDialog>
+    <h:panelGrid columns="1" styleClass="buttonGridStyle">
+					<h:panelGroup>
+						<p:defaultCommand target="OKEventBtn" />
+						<p:commandButton value="Delete" id="DeleteEventBtn" actionListener="#{createEventBackingBean.displayConfirmDialogEvent('Delete')}" ajax="true" immediate="true" update="eventCreationDetailsFormId:messages" disabled="#{createEventBackingBean.m_bLoaded}"
+						rendered="#{!createEventBackingBean.m_bolIsIPSUser}"/>
+						<p:commandButton  value="Ok" id="OKEventBtn" actionListener="#{createEventBackingBean.displayConfirmDialogEvent('OK')}" ajax="true" update="messages"/>
+						<p:commandButton value="Cancel" id="CancelEventBtn" actionListener="#{createEventBackingBean.displayConfirmDialogEvent('Cancel')}"  immediate="true" ajax="true" update="messages"/>
+						<p:commandButton  value="Apply" id="ApplyEventBtn" actionListener="#{createEventBackingBean.displayConfirmDialogEvent('Apply')}" update="messages" ajax="true"/>
+					</h:panelGroup>
+				</h:panelGrid>
+		 </div>
+	<p:draggable for="confirmDialogCCRDelete" />
+	<p:confirmDialog id="confirmDialogCCRDelete" message="Are you sure you want to delete the record ?"  
+    	header="Confirm" severity="alert" widgetVar="confirmDialogCCRDelete"  appendTo="@(body)" resizable="false">
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+		<h:panelGroup >  
+    		<p:commandButton id="confirmCCRDelete" value="Yes" action="#{createEventBackingBean.performCostChangeReasonActivity}" 
+    			oncomplete="PF('confirmDialogCCRDelete').hide();" ajax="true" update="addEditCostChangeReasonDlgForm:ccrCostCategory, 
+    			addEditCostChangeReasonDlgForm:ccrDisplayPriority, eventCreationDetailsFormId:eventDetailTabView:costChangeReasonDT,addEditCostChangeReasonDlgForm:addEditCostChangeReasonMessages"/>
+      		<p:commandButton id="declineCCRDelete" value="No" onclick="PF('confirmDialogCCRDelete').hide()" />
+      	</h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    <p:draggable for="confirmDialogCCRCancel" />
+	<p:confirmDialog id="confirmDialogCCRCancel" message="Are you sure you want to cancel ?"  
+    	header="Confirm" severity="alert" widgetVar="confirmDialogCCRCancel"  appendTo="@(body)" resizable="false">
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+		<h:panelGroup >  
+    		<p:commandButton id="confirmCCRCancel" value="Yes" action="#{createEventBackingBean.performCostChangeReasonActivity}" 
+    			oncomplete="PF('confirmDialogCCRCancel').hide();" ajax="true" update="addEditCostChangeReasonDlgForm:ccrCostCategory, 
+    			addEditCostChangeReasonDlgForm:ccrDisplayPriority, eventCreationDetailsFormId:eventDetailTabView:costChangeReasonDT,addEditCostChangeReasonDlgForm:addEditCostChangeReasonMessages"/>
+      		<p:commandButton id="declineCCRCancel" value="No" onclick="PF('confirmDialogCCRCancel').hide()" />
+      	</h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+    <p:draggable for="confirmDialogCCROkApply" />
+	<p:confirmDialog id="confirmDialogCCROkApply" message="Are you sure you want to add this record ?"  
+    	header="Confirm" severity="alert" widgetVar="confirmDialogCCROkApply"  appendTo="@(body)" resizable="false">
+    <h:panelGrid columns="1" styleClass="buttonGridStyle" >
+		<h:panelGroup >  
+    		<p:commandButton id="confirmCCROkApply" value="Yes" action="#{createEventBackingBean.performCostChangeReasonActivity}" 
+    			oncomplete="PF('confirmDialogCCROkApply').hide();" ajax="true" update="addEditCostChangeReasonDlgForm:ccrCostCategory, 
+    			addEditCostChangeReasonDlgForm:ccrDisplayPriority, eventCreationDetailsFormId:eventDetailTabView:costChangeReasonDT,addEditCostChangeReasonDlgForm:addEditCostChangeReasonMessages"/>
+      		<p:commandButton id="declineCCROkApply" value="No" onclick="PF('confirmDialogCCROkApply').hide()" />
+      	</h:panelGroup>
+    </h:panelGrid>
+    </p:confirmDialog>
+    
+	<ui:insert name="footer">
+			<ui:include src="footer.xhtml" />
+	</ui:insert>
+	
+	</h:form>
+	<p:dialog id="addEditCostChangeReasonDlg" header="Cost Change Reason"
+			widgetVar="addEditCostChangeReasonDlg" modal="true" height="250" appendTo="@(body)" resizable="false">
+			<p:ajax event="close" listener="#{createEventBackingBean.addEditCostChangeReasonDlgClose}" />
+		<h:form id="addEditCostChangeReasonDlgForm">
+		<p:messages id="addEditCostChangeReasonMessages" closable="true"/>
+		<p:panel id="addEditCostChangeReasonDlgPanel" header="Cost Change Reason" style="margin-bottom:10px;">
+			
+			<h:panelGrid columns="2" cellpadding="5" styleClass="searchTable " style="width:100%">
+			<h:outputLabel for="ccrCostCategory" value="Cost Category" />
+					<p:selectOneMenu id="ccrCostCategory" styleClass="nonEditableDD dd150px"
+					filter="true" filterMatchMode="startsWith"
+								value="#{createEventBackingBean.m_strCostCategory}" widgetVar="ccrCostCategoryDD" disabled="#{!createEventBackingBean.m_bCostChangeAddFlag}">
+								<f:selectItems value="#{createEventBackingBean.m_hmpCostCategory}" />
+							</p:selectOneMenu>
+							<h:outputLabel for="ccrDisplayPriority" value="Display Priority" />
+							<p:inputText id="ccrDisplayPriority" value="#{createEventBackingBean.m_strPriority}" styleClass="inputBoxVerySmall" disabled="#{!createEventBackingBean.m_bCostChangeAddFlag}" onkeypress="return validateNumericValue();" maxlength="2"/>
+							<h:outputLabel for="ccrCostChangeCode" value="Cost Change Code" />
+					<p:selectOneMenu id="ccrCostChangeCode" styleClass="nonEditableDD dd150px"
+								value="#{createEventBackingBean.m_strCostChangeCode}" widgetVar="ccrCostChangeCodeDD"
+								filter="true" filterMatchMode="startsWith">
+								<f:selectItems value="#{createEventBackingBean.m_hmpCostChangeCode}" />
+							</p:selectOneMenu>
+							</h:panelGrid>
+			
+			</p:panel>
+			
+			<h:panelGrid columns="1" styleClass="buttonGridStyle">
+					<h:panelGroup>
+						<p:commandButton value="Delete" id="ccrDeleteBtn" actionListener="#{createEventBackingBean.displayConfirmDialogCCR('Delete')}" 
+							ajax="true" update="addEditCostChangeReasonDlgForm:addEditCostChangeReasonMessages"/>
+						<p:commandButton  value="Add New" id="ccrAddNewBtn" actionListener="#{createEventBackingBean.addNewInDialog}" update="addEditCostChangeReasonDlgForm,addEditCostChangeReasonDlgForm:addEditCostChangeReasonMessages" />
+						<p:commandButton  value="Ok" id="ccrOkBtn" actionListener="#{createEventBackingBean.displayConfirmDialogCCR('OK')}" ajax="true" update="addEditCostChangeReasonDlgForm:addEditCostChangeReasonMessages"/>
+						<p:commandButton value="Cancel" id="ccrCancelBtn" actionListener="#{createEventBackingBean.displayConfirmDialogCCR('Cancel')}" ajax="true" update="addEditCostChangeReasonDlgForm:addEditCostChangeReasonMessages"/>
+						<p:commandButton  value="Apply" id="ccrapplyBtn" actionListener="#{createEventBackingBean.displayConfirmDialogCCR('Apply')}" update="addEditCostChangeReasonDlgForm:addEditCostChangeReasonMessages" ajax="true"/>
+
+					</h:panelGroup>
+				</h:panelGrid>
+			</h:form>
+			</p:dialog>
+    
+    <p:draggable for="confirmDialogIsAddOperationOkApply" />
+    <p:confirmDialog id="confirmDialogIsAddOperationOkApply" message="Are you sure you want to add this record ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogIsAddOperationOkApply">
+    	<h:panelGrid columns="1" styleClass="buttonGridStyle" > 
+        <h:panelGroup >  
+	    	<p:commandButton id="confirmIsAddOperationOkApply" value="Yes" action="#{createEventBackingBean.executeRateAction}" 
+	    		update=":dialogForm , eventCreationDetailsFormId:eventDetailTabView:exchngeRateDataTbl"
+	    		oncomplete="PF('confirmDialogIsAddOperationOkApply').hide();" onerror="PF('confirmDialogIsAddOperationOkApply').hide();" />
+	
+	      	<p:commandButton id="declineIsAddOperationOkApply" value="No" onclick="PF('confirmDialog').hide();" />
+	    </h:panelGroup>
+	    </h:panelGrid>
+    </p:confirmDialog>
+    <p:draggable for="confirmDialogOkApply" />
+    <p:confirmDialog id="confirmDialogOkApply" message="Are you sure you want to update this record ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogOkApply">  
+    	<h:panelGrid columns="1" styleClass="buttonGridStyle" > 
+        <h:panelGroup >
+    		<p:commandButton id="confirmOkApply" value="Yes" action="#{createEventBackingBean.executeRateAction}" 
+    			update=":dialogForm , eventCreationDetailsFormId:eventDetailTabView:exchngeRateDataTbl"
+    			oncomplete="PF('confirmDialogOkApply').hide();" onerror="PF('confirmDialogOkApply').hide();" />
+
+      		<p:commandButton id="declineOkApply" value="No" onclick="PF('confirmDialog').hide();" />
+      	</h:panelGroup>
+      	</h:panelGrid>
+    </p:confirmDialog>
+	
+	<p:dialog id="addEditExchngRateDlg" header="Exchange Rate" appendTo="@(body)"
+			widgetVar="addEditExchngRateDlg" modal="true" height="250" width="550" resizable="false">
+		<h:form id="dialogForm">
+		<p:messages id="messages" autoUpdate="false" closable="true" />
+		<p:panel id="dialogPanel" header="Exchange Rate" style="margin-bottom:10px;">
+			<p:panelGrid columns="2" styleClass="searchTable">
+				<p:outputLabel for="frCurrencyCode" value="From Currency Code" />
+				<p:selectOneMenu id="frCurrencyCode" disabled="#{!createEventBackingBean.isAddOperation}"
+					value="#{createEventBackingBean.m_addEditExchngRate.m_strFromCurrency}" styleClass="nonEditableDD dd100px" 
+					filter="true" filterMatchMode="startsWith">
+					<f:selectItems value="#{createEventBackingBean.m_hmapCurrency}" />
+				</p:selectOneMenu>
+				
+				
+				<p:outputLabel for="toCurrencyCode" value="To Currency Code" />
+				<p:selectOneMenu id="toCurrencyCode" disabled="#{!createEventBackingBean.isAddOperation}"
+					value="#{createEventBackingBean.m_addEditExchngRate.m_strToCurrency}" styleClass="nonEditableDD dd100px"
+					filter="true" filterMatchMode="startsWith">
+					<f:selectItems value="#{createEventBackingBean.m_hmapCurrency}" />
+				</p:selectOneMenu>
+				<p:outputLabel for="exchngRateTxtbox" value="Exchange Rate" />
+				<p:inputText id="exchngRateTxtbox"  value="#{createEventBackingBean.m_addEditExchngRate.m_strExchangeRate}" >
+				</p:inputText>
+			</p:panelGrid>
+			<p:inputText id="eventNametxtbox" value="#{createEventBackingBean.m_addEditExchngRate.m_strEventName}" style="display:none!important;" disabled="true"/>
+				
+				
+				<p:inputText id="revNotxtbox" value="#{createEventBackingBean.m_addEditExchngRate.m_intEventRevNo}" style="display:none!important;" disabled="true"/>
+				
+		</p:panel>
+		<h:panelGrid columns="1" styleClass="buttonGridStyle">
+			<h:panelGroup>
+				<p:commandButton  value="Delete" disabled="#{createEventBackingBean.m_bLoaded eq 'true'}" />
+				<p:commandButton  value="Ok" actionListener="#{createEventBackingBean.displayConfirmDialog('OK')}" />
+				<p:commandButton value="Cancel" actionListener="#{createEventBackingBean.displayConfirmDialog('Cancel')}" />
+				<p:commandButton  value="Apply" actionListener="#{createEventBackingBean.displayConfirmDialog('Apply')}"/>
+			</h:panelGroup>
+		</h:panelGrid>	
+		</h:form>
+	</p:dialog>
+	<p:dialog id="selectCostCategCodeDlg" header="Cost Category Code"
+			widgetVar="selectCostCategCodeDlg" modal="true" height="150" appendTo="@(body)" resizable="false">
+			<p:ajax event="close" listener="#{createEventBackingBean.selectCostCategCodeDlgClose}" />
+		<h:form id="selectCostCategCodeDlgForm">
+		<p:panel id="selectCostCategCodeDlgPanel" header="Choose a Cost Category Code" style="margin-bottom:10px;">
+			<p:selectOneRadio id="costCategCodeRadio" Label="Cost" value="#{createEventBackingBean.m_strCostCategCode}" layout="grid" columns="2" >
+	            <f:selectItem itemLabel="E2G Cost" itemValue="DC" />
+	            <f:selectItem itemLabel="Purchasing Cost" itemValue="TC" />
+	            
+        	</p:selectOneRadio>
+			</p:panel>
+			
+			<h:panelGrid columns="1" styleClass="buttonGridStyle">
+					<h:panelGroup>
+						
+						<p:commandButton  value="Ok" id="selectCostCategCodeOkBtn" 
+						actionListener="#{createEventBackingBean.selectCostCategory('OK')}"  action="#{createEventBackingBean.addCostSource}" ajax="true" 
+						update="eventCreationDetailsFormId:eventDetailTabView:selectedeventscost, eventCreationDetailsFormId:messages"
+						oncomplete="PF('selectCostCategCodeDlg').hide();" />
+						<p:commandButton value="Cancel" id="selectCostCategCodeCancelBtn" 
+						actionListener="#{createEventBackingBean.selectCostCategory('Cancel')}" action="#{createEventBackingBean.addCostSource}"
+						ajax="true" oncomplete="PF('selectCostCategCodeDlg').hide();" 
+						update="eventCreationDetailsFormId:eventDetailTabView:selectedeventscost"/>
+					</h:panelGroup>
+				</h:panelGrid>
+				</h:form>
+			</p:dialog>
+</f:view>
+</h:body>
+</html>

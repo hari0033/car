@@ -1,0 +1,390 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Events Part List</title>
+	<script name="jquery/jquery.js" library="primefaces" />
+	<style>
+.ui-panelgrid>*>tr,.ui-panelgrid .ui-panelgrid-cell,.ui-panel {
+	border-style: none !important
+}
+
+.fixed-size {
+	table-layout: fixed;
+	word-wrap: break-word;
+}
+.ui-fielset{
+height: 500px !important;
+}
+</style>
+
+</h:head>
+<f:metadata>
+    <f:viewParam name="backurl" value="#{reportBackingBean.backurl}"/>
+</f:metadata>
+<body>
+<h:form name="eventPartList" style="width:100%">
+	<ui:insert name="header">
+		<ui:include src="header.xhtml" />
+	</ui:insert>
+	<div style="clear: both; height: 5px;"></div>
+	<p:tabView id="eventPartList">
+		<p:tab id="eventParm" title="Event Parm">
+			<h:panelGrid columns="3" style="width:100%;">
+				<h:panelGrid columns="1">
+
+					<p:outputLabel for="eventDesc" value="Event Description " />
+					<p:selectOneMenu id="eventDesc" value="#{reportBackingBean.desc}"
+						style="width:150px">
+						<p:ajax event="change" update="@this" />
+						<f:selectItem noSelectionOption="true" />
+						<f:selectItems value="#{reportBackingBean.m_hmpEventDescription}" />
+					</p:selectOneMenu>
+
+
+
+					<p:outputLabel for="hamPlant" value="HAM Plant " />
+					<p:selectOneMenu id="hamPlant" value="#{reportBackingBean.plant}"
+						style="width:150px">
+						<p:ajax event="change" update="@this" />
+						<f:selectItem noSelectionOption="true" />
+						<f:selectItems value="#{reportBackingBean.m_hmpHamPlant}" />
+					</p:selectOneMenu>
+
+
+					<p:outputLabel for="supplier" value="Supplier " />
+					<p:selectOneMenu id="supplier"
+						value="#{reportBackingBean.supplier}" style="width:150px">
+						<p:ajax event="change" update="@this" />
+						<f:selectItem noSelectionOption="true" />
+						<f:selectItems value="#{reportBackingBean.m_hmpSupplier}" />
+					</p:selectOneMenu>
+
+
+					<p:outputLabel for="eventCostCategory" value="Event Cost Category " />
+					<p:selectOneMenu id="eventCostCategory" value=""
+						style="width:150px">
+						<f:selectItems value="#{eventProcessing.costCategory}" />
+					</p:selectOneMenu>
+
+
+					<p:panelGrid columns="2" style="border:none;margin-left:-10px;">
+						<p:selectOneMenu id="operator" value=""
+							style="vertical-align:middle;width:35px;">
+							<f:selectItems value="#{eventProcessing.operator}" />
+						</p:selectOneMenu>
+						<p:inputText id="costDown"
+							style="vertical-align:middle;width:85px;margin-left:5px;"></p:inputText>
+					</p:panelGrid>
+
+
+				</h:panelGrid>
+
+
+				<h:panelGrid>
+					<p:fieldset id="procurementGroup" legend="Procurement Group" >
+						<br />
+
+						<p:outputLabel for="pfrom" value="From  " />
+						<br />
+						<p:selectOneMenu id="pfrom"
+							value="#{reportBackingBean.procurementgroupfrom}"
+							style="width:150px">
+							<p:ajax event="change" update="@this" />
+							<f:selectItem noSelectionOption="true" />
+							<f:selectItems
+								value="#{reportBackingBean.m_hmpProcurementGroupFrom}" />
+						</p:selectOneMenu>
+
+
+						<br />
+						<p:outputLabel for="pto" value="To" />
+						<br />
+						<p:selectOneMenu id="pto"
+							value="#{reportBackingBean.procurementgroupto}"
+							style="width:150px">
+							<p:ajax event="change" update="@this" />
+							<f:selectItem noSelectionOption="true" />
+							<f:selectItems
+								value="#{reportBackingBean.m_hmpProcurementGroupTo}" />
+						</p:selectOneMenu>
+						<br />
+
+					</p:fieldset>
+
+					<p:panel>
+						<p:panelGrid columns="2" style="border:none;">
+							<p:selectBooleanCheckbox value="" style="vertical-align:middle;" />
+							<h:outputText value="Include Tooling Cost "
+								style="margin-left:-5px;" />
+						</p:panelGrid>
+					</p:panel>
+				</h:panelGrid>
+
+				<p:panel style="margin-top:-20px;">
+					<p:fieldset id="designSection" legend="Design Section">
+						<br />
+
+						<p:outputLabel for="dfrom" value="From  " />
+						<br />
+						<p:selectOneMenu id="dfrom"
+							value="#{reportBackingBean.designsectionfrom}"
+							style="width:150px">
+							<p:ajax event="change" update="@this" />
+							<f:selectItem noSelectionOption="true" />
+							<f:selectItems
+								value="#{reportBackingBean.m_hmpDesignSectionFrom}" />
+						</p:selectOneMenu>
+
+						<br />
+						<p:outputLabel for="dto" value="To" />
+						<br />
+						<p:selectOneMenu id="dto"
+							value="#{reportBackingBean.designsectionto}" style="width:150px">
+							<p:ajax event="change" update="@this" />
+							<f:selectItem noSelectionOption="true" />
+							<f:selectItems value="#{reportBackingBean.m_hmpDesignSectionTo}" />
+						</p:selectOneMenu>
+						<br />
+
+					</p:fieldset>
+				</p:panel>
+			</h:panelGrid>
+
+			<p:fieldset id="application" legend="Application"
+				style="font-size:15px;height:350px !important;margin-left:-18px;width:101%;">
+
+				<h:panelGrid columns="3" style="width:100%;">
+
+					<p:panel>
+						<p:outputLabel for="targetModel" value="Target Model" />
+						<br />
+						<p:selectOneMenu id="targetModel" value="" style="width:150px">
+							<f:selectItems value="" />
+						</p:selectOneMenu>
+						<br />
+						<br />
+
+						<p:outputLabel for="type" value="Type" />
+						<br />
+						<p:selectOneMenu id="type" value="" style="width:150px">
+							<f:selectItems value="" />
+						</p:selectOneMenu>
+						<br />
+						<br />
+
+						<p:outputLabel for="option" value="Option" />
+						<br />
+						<p:selectOneMenu id="option" value="" style="width:150px">
+							<f:selectItems value="" />
+						</p:selectOneMenu>
+
+
+
+					</p:panel>
+
+
+
+					<p:panel>
+						<p:commandButton value="Add" style="width:100px;height:30px;"></p:commandButton>
+						<br />
+						<br />
+						<p:commandButton value="Remove" style="width:100px;height:30px;"></p:commandButton>
+						<br />
+					</p:panel>
+
+
+
+					<p:panel style="border:none;font-size:15px; ">
+
+
+						<p:scrollPanel mode="native" style="width:100%;margin-top:50px;">
+							<p:dataTable style="border:none;height:200px;">
+								<p:column headerText="MODEL"
+									style="text-align: left; width:50px;">
+
+								</p:column>
+
+								<p:column headerText="TYPE"
+									style="text-align: left; width:40px;">
+
+								</p:column>
+
+								<p:column headerText="OPTION"
+									style="text-align: left; width:80px;">
+
+								</p:column>
+
+
+							</p:dataTable>
+
+						</p:scrollPanel>
+						<br />
+
+						<center><p:commandButton process="@this"
+							value="Save Bud. Ctrl"
+							action="#{reportBackingBean.saveEventPartList}"></p:commandButton>
+						&nbsp; <p:commandButton process="@this" id="load"
+							value="Load Bud. Ctrl" action="#{reportBackingBean.loadEventPartList}"></p:commandButton>
+									
+					</center>
+					</p:panel>
+				</h:panelGrid>
+			</p:fieldset>	
+		</p:tab>
+
+		<p:tab id="auxillaryParm" title="Auxillary Parm">
+
+
+			<p:panelGrid columns="2">
+				<p:panel style="width:200%;">
+					<h4>Exchange Rates</h4>
+					<p:scrollPanel mode="native" style="width:500px;">
+
+
+						<p:dataTable style="border:none;height:200px;">
+
+							<p:column headerText="FROM CURRENCY"
+								style="text-align: left; width:50px;">
+							</p:column>
+
+							<p:column headerText="TO CURRENCY"
+								style="text-align: left; width:40px;">
+							</p:column>
+
+							<p:column headerText="[RATE]"
+								style="text-align: left; width:40px;">
+							</p:column>
+
+
+						</p:dataTable>
+
+					</p:scrollPanel>
+
+				</p:panel>
+
+				<p:panel style="margin-left:300px;">
+
+
+					<p:outputLabel for="reportingCurrency" value="Reporting Currency" />
+					<br />
+					<p:selectOneMenu id="reportingCurrency"
+						value="#{reportBackingBean.reportingcurrency}" style="width:150px">
+						<p:ajax event="change" update="@this" />
+						<f:selectItem noSelectionOption="true" />
+						<f:selectItems value="#{reportBackingBean.m_hmpReportingCurrency}" />
+					</p:selectOneMenu>
+					<br />
+
+					<p:outputLabel for="partType" value="Part Type" />
+					<br />
+					<p:selectOneMenu id="partType"
+						value="#{reportBackingBean.parttype}" style="width:150px">
+						<p:ajax event="change" update="@this" />
+						<f:selectItem noSelectionOption="true" />
+						<f:selectItems value="#{reportBackingBean.m_hmpPartType}" />
+					</p:selectOneMenu>
+					<br />
+
+					<p:outputLabel for="carryOver" value="CarryOver/Exclusive" />
+					<br />
+					<p:selectOneMenu id="carryOver" value="" style="width:150px">
+						<p:ajax event="change" update="@this" />
+						<f:selectItem noSelectionOption="true" />
+						<f:selectItems value="" />
+					</p:selectOneMenu>
+
+
+
+				</p:panel>
+
+			</p:panelGrid>
+
+
+			<p:panelGrid columns="2">
+
+				<p:panel>
+					<h4>Sort Sequence</h4>
+					<p:dataList value="" var="car" type="definition">
+						<p:dataTable style="width:500px;height:200px;border:none;">
+
+
+
+						</p:dataTable>
+
+					</p:dataList>
+				</p:panel>
+
+				<p:panel style="margin-left:400px;">
+
+					<p:outputLabel for="destination" value="Destination" />
+					<br />
+					<p:selectOneMenu id="destination"
+						value="#{reportBackingBean.destination}" style="width:150px">
+						<p:ajax event="change" update="@this" />
+						<f:selectItem noSelectionOption="true" />
+						<f:selectItems value="#{reportBackingBean.m_hmpDestination}" />
+					</p:selectOneMenu>
+					<br />
+					<br />
+
+					<p:selectBooleanCheckbox id="generateDownload" value="#" />
+					<p:outputLabel id="generate" value="&nbsp;Generate Download File"
+						style="font-size:15px;" />
+					<br />
+					<br />
+
+					<p:fieldset id="saveOptions" legend="Save Options"
+						style="font-size:15px;">
+
+						<p:selectOneRadio id="saveOption" value="#"
+							style="display: verticle-align: top; font-size: 15px;"
+							layout="pageDirection">
+							<ul id="eventTypeUL"
+								style="display: verticle-align :               top;">
+								<li><f:selectItem id="saveDefinitione"
+									itemLabel="&nbsp;Do Not Save Definition" /></li>
+								<li><f:selectItem id="updateDefinition"
+									itemLabel="&nbsp;Update Existing Definition" /></li>
+								<li><f:selectItem id="newDefinition"
+									itemLabel="&nbsp;Create New Definition" /></li>
+
+							</ul>
+						</p:selectOneRadio>
+						<br />
+
+						<p:outputLabel value="Report Description" />
+						<br />
+						<p:inputText id="report" />
+
+					</p:fieldset>
+					<br />
+					<br />
+
+					<center><p:commandButton process="@this" id="cancel"
+						value="Cancel" action="index"></p:commandButton> &nbsp; 
+						<p:commandButton process="@this" id="submit" value="Submit" action="#{reportBackingBean.doAction}"></p:commandButton>
+					</center>
+				</p:panel>
+
+
+
+
+			</p:panelGrid>
+
+		</p:tab>
+	</p:tabView>
+
+
+	<ui:insert name="footer">
+		<ui:include src="footer.xhtml" />
+	</ui:insert>
+</h:form>
+</body>
+
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+	
+<h:head>
+<title>Event Part Application</title>
+<f:facet name="first">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+ </f:facet>
+ <f:metadata>
+    	<f:event type="preRenderView" listener="#{eventApplicationBackingBean.getSecurityAccess('eventApplicationDialogForm')}" />
+	</f:metadata>
+<style>
+.topAligned {
+    vertical-align: top;
+}
+.centerAligned {
+    vertical-align: middle;
+     
+}
+ </style>
+ <script>
+		$( document ).ready(function() {
+				
+			$("#table_div_suppLookupTable").keydown(function(event) {
+		 
+				    if (event.which === 38) {
+				        event.preventDefault();
+				        up('suppLookupTable','suppLookupDialogForm','suppLookupTable',8);
+				    }
+		
+				    if (event.which === 40) {
+				        event.preventDefault();
+				        down('suppLookupTable','suppLookupDialogForm','suppLookupTable',8);
+				    }
+				});
+		
+			$("#table_div_availableFeaturesTable").keydown(function(event) {
+			 
+			    if (event.which === 38) {
+			        event.preventDefault();
+			        up('availableFeaturesTable','eventApplicationDialogForm','availableFeaturesTable',8);
+			    }
+	
+			    if (event.which === 40) {
+			        event.preventDefault();
+			        down('availableFeaturesTable','eventApplicationDialogForm','availableFeaturesTable',8);
+			    }
+			});
+			
+			$("#table_div_assignedFeaturesTable").keydown(function(event) {
+			 
+			    if (event.which === 38) {
+			        event.preventDefault();
+			        up('assignedFeaturesTable','eventApplicationDialogForm','assignedFeaturesTable',8);
+			    }
+	
+			    if (event.which === 40) {
+			        event.preventDefault();
+			        down('assignedFeaturesTable','eventApplicationDialogForm','assignedFeaturesTable',8);
+			    }
+			});
+		
+		});
+ 
+	 	function validateEventApplicationDialogFormOnOK(actionStr){
+	
+	 		validateEventApplicationDialogForm([{name: 'action', value: actionStr}]);
+	 	}
+	 	
+	 	function validateEventApplicationDialogFormOnApply(actionStr){
+	
+	 		validateEventApplicationDialogForm([{name: 'action', value: actionStr}]);
+	 	}
+ 
+		function postEventApplicationDialogFormValidation(){
+		
+			var msg = document.getElementById('eventApplicationDialogForm:validationMsg').value;
+			var fieldId = document.getElementById('eventApplicationDialogForm:focusField').value;
+			var action = document.getElementById('eventApplicationDialogForm:action').value;
+			var mode = document.getElementById('eventApplicationDialogForm:mode').value;
+			 
+			if(msg == ''){
+			
+				if(action == 'OK_ACTION' || action == 'APPLY_ACTION'){
+					
+					if(mode == 'ADD_MODE')
+						PF('confirmDialogAdd').show();
+					
+					if(mode == 'UPDATE_MODE')
+						PF('confirmDialogDetailUpdate').show();
+					
+				}
+			}
+				
+			else
+			{
+				
+				if(fieldId != '')
+					document.getElementById(''+fieldId+'').focus();
+			}
+		}
+</script>
+</h:head>
+<h:body>
+	<h:form id="eventApplicationDialogForm">
+	<h:inputHidden id="focusField" value="#{eventApplicationBackingBean.focusField}"/>
+	<h:inputHidden id="validationMsg" value="#{eventApplicationBackingBean.validationMsg}"/>
+	<h:inputHidden id="action" value="#{eventApplicationBackingBean.m_strAction}"/>
+	<h:inputHidden id="mode" value="#{eventApplicationBackingBean.m_strMode}"/>
+	
+	
+	<p:remoteCommand name="validateEventApplicationDialogForm" 
+	update=":eventApplicationDialogForm:messages, eventApplicationDialogForm:focusField , eventApplicationDialogForm:validationMsg , eventApplicationDialogForm:action , eventApplicationDialogForm:mode" 
+	actionListener="#{eventApplicationBackingBean.performValidations}" 
+	oncomplete="postEventApplicationDialogFormValidation();	" />
+	
+	<p:remoteCommand name="updateSortedList" update=":eventApplicationDialogForm:availableFeaturesTable"
+		actionListener="#{eventApplicationBackingBean.sortListner('EVENT_APP_AVFEATURES' , 'EVENT_APP_AVAIL_FEATURES')}" 
+		oncomplete="autoScroll('eventApplicationDialogForm' , 'availableFeaturesTable' );"/>
+	
+	<p:remoteCommand name="updateSortedListAF" update=":eventApplicationDialogForm:assignedFeaturesTable"
+		actionListener="#{eventApplicationBackingBean.sortListner('EVENT_APP_ASFEATURES' , 'EVENT_APP_ASSIGN_FEATURES')}" 
+		oncomplete="autoScroll('eventApplicationDialogForm' , 'assignedFeaturesTable' );"/>
+		
+	<p:remoteCommand name="updateSortedListAT" update=":eventApplicationDialogForm:maintainEventApplicationTable"
+		actionListener="#{eventApplicationBackingBean.sortListner('MAINTAIN_EVENT_APP' , 'EVENT_APP_DATATABLE')}" 
+		oncomplete="autoScroll('eventApplicationDialogForm' , 'maintainEventApplicationTable' );" />	
+		
+	<div id="container">
+	<ui:insert name="header">
+		<ui:include src="header.xhtml" />
+	</ui:insert>
+	<div style="clear:both;height:5px;"></div>
+	<div class="breakcrumb" >
+			<p:commandLink id="home" onclick="window.location.href = 'redirecttohome.xhtml'" >Home</p:commandLink>
+        	<h:outputText value=" >> " />
+        	<h:outputText value="Event Processing" />
+        	<h:outputText value=" >> " />
+        	<p:commandLink id="searchEventPartB" action="#{eventApplicationBackingBean.cancelEventApplication('SEARCH_EVENT_PART')}"
+    			rendered="#{(eventApplicationBackingBean.m_strParentPage == 'maintainEventPart')}">Event Parts</p:commandLink>
+        	<p:commandLink id="searchEventAppB" action="#{eventApplicationBackingBean.cancelEventApplication('')}" 
+    			rendered="#{!(eventApplicationBackingBean.m_strParentPage == 'maintainEventPart')}">Event Applications</p:commandLink>
+    		<h:outputText value=" >> " />
+    		<p:commandLink id="maintainEventPartB" action="#{eventApplicationBackingBean.cancelEventApplication('MAINTAIN_EVENT_PART')}"
+    			rendered="#{(eventApplicationBackingBean.m_strParentPage == 'maintainEventPart')}">Maintain Event Part</p:commandLink>
+    		<h:outputText value=" >> " rendered="#{(eventApplicationBackingBean.m_strParentPage == 'maintainEventPart')}"/>
+        	<h:outputText value="Event Part Application" />
+	</div>
+	<div style="clear:both;height:5px;"></div>
+	<p:messages id="messages" closable="true" autoUpdate="false"/>
+	<p:focus id="formFocusID" for="eventApplicationDialogForm:partNumDlg" />
+	<script>
+		$( document ).ready(function() {
+			$("#table_div_maintainEventApplicationTable").keydown(function(event) {
+			 
+			    if (event.which === 38) {
+			        event.preventDefault();
+			        up('maintainEventApplicationTable','eventApplicationDialogForm','maintainEventApplicationTable',3);
+			    }
+	
+			    if (event.which === 40) {
+			        event.preventDefault();
+			        down('maintainEventApplicationTable','eventApplicationDialogForm','maintainEventApplicationTable',3);
+			    }
+			});
+			});
+		</script>
+		<div id="table_div_maintainEventApplicationTable">
+			<p:dataTable id="maintainEventApplicationTable" var="maintainEventApplicationTable" value="#{eventApplicationBackingBean.m_eventApplicationListDlg}"  
+					rows="5" liveResize="true" paginator="true" resizableColumns="true" widgetVar="maintainEventApplicationTable"
+					selectionMode="single" selection="#{eventApplicationBackingBean.m_selectedApplicationDlg}" rowKey="#{maintainEventApplicationTable.compositeKey}"		
+				    paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+				    rowsPerPageTemplate="5,10,50,100" scrollable="true" scrollHeight="100">
+        
+    			<p:ajax event="sort" oncomplete="updateSortedListAT();" />    
+				<p:ajax event="rowSelect" listener="#{eventApplicationBackingBean.getEventApplicationDetails}" update=" eventApplicationDialogForm:eventPartApplicationPanel " 
+				oncomplete="postEventApplicationDialogFormValidation();"/>
+				<p:column headerText="Part Number" sortBy="#{maintainEventApplicationTable.m_strPartNumber}" width="10%" >
+		            <h:outputText value="#{maintainEventApplicationTable.m_strPartNumber}" />
+		        </p:column>
+		        <p:column headerText="Part Name" sortBy="#{maintainEventApplicationTable.m_strPartName}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_strPartName}" />
+		        </p:column>
+		        <p:column headerText="Color" sortBy="#{maintainEventApplicationTable.m_strPartColor}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_strPartColor}" />
+		        </p:column>
+		        <p:column headerText="Supplier" sortBy="#{maintainEventApplicationTable.m_strSupplierNumber}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_strSupplierNumber}" />
+		        </p:column>
+		        <p:column headerText="Supplier Name" sortBy="#{maintainEventApplicationTable.m_strSupplierName}" >
+		            <h:outputText value="#{maintainEventApplicationTable.m_strSupplierName}" />
+		        </p:column>
+		        <p:column headerText="Section" sortBy="#{maintainEventApplicationTable.m_strDesignSection}" >
+		            <h:outputText value="#{maintainEventApplicationTable.m_strDesignSection}" />
+		        </p:column>
+		        <p:column headerText="H.Plant" sortBy="#{maintainEventApplicationTable.m_strHPlant}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_strHPlant}" />
+		        </p:column>
+		        <p:column headerText="T.Plant" sortBy="#{maintainEventApplicationTable.m_strTPlant}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_strTPlant}" />
+		        </p:column>
+		        <p:column headerText="Model" sortBy="#{maintainEventApplicationTable.m_strModel}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_strModel}" />
+		        </p:column>
+		        <p:column headerText="Type" sortBy="#{maintainEventApplicationTable.m_strMTCType}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_strMTCType}" />
+		        </p:column>
+		        <p:column headerText="Option" sortBy="#{maintainEventApplicationTable.m_strMTCOption}" >
+		            <h:outputText value="#{maintainEventApplicationTable.m_strMTCOption}" />
+		        </p:column>
+		        <p:column headerText="Category" sortBy="#{maintainEventApplicationTable.m_strCategory}" >
+		            <h:outputText value="#{maintainEventApplicationTable.m_strCategory}" />
+		        </p:column>
+		        <p:column headerText="Qty" sortBy="#{maintainEventApplicationTable.m_intQuantity}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_intQuantity}" />
+		        </p:column>
+		        <p:column headerText="Rate" sortBy="#{maintainEventApplicationTable.m_intRate}">
+					<h:outputText value="#{maintainEventApplicationTable.m_bRate}" >
+					<f:convertNumber pattern="0.00"/>
+					</h:outputText>  
+		        </p:column>
+		        <p:column headerText="Is Supply" sortBy="#{maintainEventApplicationTable.m_strIsSupply}">
+		            <h:outputText value="#{maintainEventApplicationTable.m_strIsSupply}" />
+		        </p:column>
+		        <p:column headerText="Is CopyBOM" sortBy="#{maintainEventApplicationTable.m_strIsCopyBOM}" style="width : 50px">
+			<h:outputText value="#{maintainEventApplicationTable.m_strIsCopyBOM}" />
+        </p:column>
+				</p:dataTable>
+				</div>
+		
+		
+		<p:panel id="eventPartApplicationPanel" header="Event Part Application" style="margin-bottom:10px;">
+	        <h:panelGrid columns="4" cellpadding="5" styleClass="searchTable leftSearchTable">
+	        		
+		        <h:outputLabel for="eventNameGrp" value="Event Name"/>    
+		        <h:panelGroup id="eventNameGrp">
+			        <h:inputText id="eventNameDlg" value="#{eventApplicationBackingBean.m_strEventNameDlg}" readonly="true" />
+					<h:inputText id="eventNameDescDlg" value="#{eventApplicationBackingBean.m_strEventNameDescDlg}" readonly="true" style="margin-left:5px"/>
+	 			</h:panelGroup>			
+	 			<h:outputLabel for="targetPlantDlg" value="Target Plant" />
+	            <p:selectOneMenu id="targetPlantDlg" value="#{eventApplicationBackingBean.m_strTargetPlantDlg}" styleClass="nonEditableDD dd300px" filter="true" filterMatchMode="startsWith"
+	            				 disabled="#{!eventApplicationBackingBean.m_bolEnableTargetPlantDlg}" tabindex="7">
+					<f:selectItems value="#{eventApplicationBackingBean.m_hmpTargetPlantDlg}" />
+					<p:ajax listener="#{eventApplicationBackingBean.onTargetPlantChangeDlg}" process="@form" update="modelDlg , mtcTypeDlg , mtcOptionDlg " />
+				</p:selectOneMenu>
+				
+				<h:outputLabel for="eventRevisionNoDlg" value="Rev #"/>
+				<p:inputText id="eventRevisionNoDlg" value="#{eventApplicationBackingBean.m_decEventRevisionNoDlg}" readonly="true" />									
+				<h:outputLabel for="modelDlg" value="Model" />
+	            <p:selectOneMenu id="modelDlg" value="#{eventApplicationBackingBean.m_strModelDlg}" styleClass="nonEditableDD dd150px" filter="true" filterMatchMode="startsWith"
+	            				 disabled="#{!eventApplicationBackingBean.m_bolEnableModelDlg}" tabindex="8">
+					<f:selectItems value="#{eventApplicationBackingBean.m_hmpModelDlg}" />
+					<p:ajax listener="#{eventApplicationBackingBean.onModelChangeDlg}" process="@form" update=" mtcTypeDlg , mtcOptionDlg , categoryDlg" />
+				</p:selectOneMenu>
+			
+				<h:outputLabel for="partNumGrp" value="Part Number" />
+				<h:panelGroup id="partNumGrp">
+					<p:inputText id="partNumDlg" value="#{eventApplicationBackingBean.m_strPartNumberDlg}" disabled="#{!eventApplicationBackingBean.m_bolEnablePartNumberDlg}" tabindex="1">
+					<f:ajax event="change" listener="#{eventApplicationBackingBean.onPartNoChange}" global="false" render="partNameDlg"/>
+					</p:inputText>
+					<h:inputText id="partNameDlg" value="#{eventApplicationBackingBean.m_strPartNameDlg}" readonly="true" style="margin-left:5px" styleClass="inputBoxBig"/>
+					<p:commandButton value="..." id="partLookupBtnDlg" actionListener="#{eventApplicationBackingBean.openPartLookupDlg(true)}" ajax="true" styleClass="lookupButton" 
+					 update=":partLookupDlg" oncomplete="PF('partLookupDlg').show();" disabled="#{!eventApplicationBackingBean.m_bolEnablePartSearchDlg}" tabindex="2"/>
+				</h:panelGroup>					
+				<h:outputLabel for="mtcTypeDlg" value="MTC Type" />
+	            <p:selectManyMenu id="mtcTypeDlg" value="#{eventApplicationBackingBean.m_strMTCTypeDlg1}" styleClass="nonEditableDD dd150px" filter="true" filterMatchMode="startsWith"
+	            				  tabindex="9">
+					
+					<f:selectItems value="#{eventApplicationBackingBean.m_hmpMTCTypeDlg}" />
+					<!--<p:ajax listener="#{eventApplicationBackingBean.onMTCTypeChangeDlg}" process="@form" update=" mtcOptionDlg " />
+				--></p:selectManyMenu>
+					
+				<h:outputLabel for="partColorDlg" value="Part Color" />
+	            <p:selectOneMenu id="partColorDlg" value="#{eventApplicationBackingBean.m_strPartColorDlg}" tabindex="3"
+	            styleClass="nonEditableDD dd150px" filter="true" filterMatchMode="startsWith"
+	            				 disabled="#{!eventApplicationBackingBean.m_bolEnablePartColorDlg}">
+					
+					<f:selectItems value="#{eventApplicationBackingBean.m_hmpPartColorDlg}" />
+				</p:selectOneMenu>		
+				<h:outputLabel value="MTC Option" />
+		        <p:selectOneMenu id="mtcOptionDlg" value="#{eventApplicationBackingBean.m_strMTCOptionDlg}" styleClass="nonEditableDD dd150px" filter="true" filterMatchMode="startsWith"
+		        				 disabled="#{!eventApplicationBackingBean.m_bolEnableMTCOptionDlg}" tabindex="10">
+					
+					<f:selectItems value="#{eventApplicationBackingBean.m_hmpMTCOptionDlg}" />
+				</p:selectOneMenu>
+							
+				<h:outputLabel for="suppNoGrp" value="Supplier" />
+				<h:panelGroup id="suppNoGrp">
+					<p:inputText id="suppNoDlg" value="#{eventApplicationBackingBean.m_strSupplierDlg}" styleClass="inputBoxMedium" disabled="#{!eventApplicationBackingBean.m_bolEnableSupplierNumberDlg}" tabindex="4">
+					<f:ajax event="change" listener="#{eventApplicationBackingBean.onSupplierNoChange}" global="false" render="suppNameDlg"/>
+					</p:inputText>
+					<h:inputText id="suppNameDlg" value="#{eventApplicationBackingBean.m_strSupplierNameDlg}" readonly="true" style="margin-left:5px" styleClass="inputBoxBig" />
+					<p:commandButton value="..." id="suppLookupBtnDlg" actionListener="#{eventApplicationBackingBean.openSupplierLookupDlg(true)}" ajax="true" styleClass="lookupButton" 
+					 update=":suppLookupDlg" oncomplete="PF('suppLookupDlg').show();" disabled="#{!eventApplicationBackingBean.m_bolEnableSupplierSearchDlg}" tabindex="5"/>
+				</h:panelGroup>
+				<h:outputLabel value="Category" id="categoryLabel"/>
+		        <p:selectOneMenu id="categoryDlg" value="#{eventApplicationBackingBean.m_strCategoryDlg}" styleClass="nonEditableDD dd150px" filter="true" filterMatchMode="startsWith"
+		        				 disabled="#{!eventApplicationBackingBean.m_bolEnableCategoryDlg}" tabindex="11">
+					
+					<f:selectItems value="#{eventApplicationBackingBean.m_hmpCategoryDlg}" />
+				</p:selectOneMenu>
+				
+	            <h:outputLabel for="designSectionDlg" value="Design Section" />
+	            <p:selectOneMenu id="designSectionDlg" value="#{eventApplicationBackingBean.m_strDesignSectionDlg}" styleClass="nonEditableDD dd250px" filter="true" filterMatchMode="startsWith"
+	            				 disabled="#{!eventApplicationBackingBean.m_bolEnablePartSectionDlg}" tabindex="6">
+					
+					<f:selectItems value="#{eventApplicationBackingBean.m_hmpDesignSectionDlg}" />
+				</p:selectOneMenu>
+				<h:outputLabel for="qtyDlg" value="Quantity" />	
+				<p:inputText id="qtyDlg" 
+				onkeypress = "if(event.which &lt; 48 || event.which &gt; 57 ) if(event.which != 46 || (event.which === 46 &amp;&amp; this.value.split('.').length === 2)) return false;" 
+				value="#{eventApplicationBackingBean.m_intQtyDlg}" maxlength="8" tabindex="12">
+				<f:convertNumber pattern="0.0"/>
+				</p:inputText>
+				<h:outputLabel for="isSupply" value="Is Supply" />
+				<p:inputText id="isSupply" value="#{eventApplicationBackingBean.m_strIsSupply}" tabindex="12" disabled="true">
+				</p:inputText>
+				<h:outputLabel for="shareDlg" value="Share%" />	
+				<p:inputText id="shareDlg" 
+				onkeypress = "if(event.which &lt; 48 || event.which &gt; 57 ) if(event.which != 46 || (event.which === 46 &amp;&amp; this.value.split('.').length === 2)) return false;"  
+				value="#{eventApplicationBackingBean.m_bRateDlg}" tabindex="13">
+				</p:inputText>
+				
+			</h:panelGrid>
+        </p:panel>
+        
+        <p:panel id="featuresPanel" header="Features " style="margin-bottom:10px;">
+        <h:panelGrid columns="3" rendered="#{!eventApplicationBackingBean.m_bolShowFeatures}"  style="background : #C0C0C0; ">
+        	<h:outputLabel value="Application must be added before Features can be assigned"/>
+        </h:panelGrid>
+        <h:panelGrid columns="3" rendered="#{eventApplicationBackingBean.m_bolShowFeatures}">
+        <p:panel id="availableFeaturesPanel" header="Available Features" styleClass="datatablePickListPanelClass">
+        	<h:panelGroup>
+	        	<h:outputLabel value="" style="font-weight : bold; vertical-align: top;"/>
+	        	<div id="table_div_availableFeaturesTable">
+		       	<p:dataTable id="availableFeaturesTable" var="availableFeaturesTable"  widgetVar="availableFeaturesTable"
+		       	value="#{eventApplicationBackingBean.m_availableFeaturesList}"
+		        rows="100" liveResize="true" paginator="true" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}" 
+				resizableColumns="true" styleClass="datatablePickListClass" scrollable="true" scrollHeight="300" rowsPerPageTemplate="10,50,100"
+		        selectionMode="single" selection="#{eventApplicationBackingBean.m_selectedAvailableFeature}" rowKey="#{availableFeaturesTable.m_strCode}">
+		        
+		        <p:ajax event="sort" oncomplete="updateSortedList();" />
+		        <p:ajax event="rowDblselect" listener="#{eventApplicationBackingBean.addAvailableFeature}" update=" eventApplicationDialogForm:availableFeaturesTable , eventApplicationDialogForm:assignedFeaturesTable "/>
+		        <p:column headerText="Code" sortBy="#{availableFeaturesTable.m_strCode}">
+		        	<h:outputText value="#{availableFeaturesTable.m_strCode}"/>
+		        </p:column>
+		        <p:column headerText="Description" sortBy="#{availableFeaturesTable.m_strDescription}">
+		        	<h:outputText value="#{availableFeaturesTable.m_strDescription}"/>
+		        </p:column>
+		        </p:dataTable>
+		        </div>
+	        </h:panelGroup>
+	      </p:panel>  
+	        <h:panelGrid columns="1">
+	        	<p:commandButton value="Add &gt;&gt;" action="#{eventApplicationBackingBean.addAvailableFeature}" ajax="true" update=" availableFeaturesTable , assignedFeaturesTable "
+	        					 disabled="#{!eventApplicationBackingBean.m_bolEnableAddDlg}"/>
+				<p:commandButton value="&lt;&lt; Remove" action="#{eventApplicationBackingBean.removeAvailableFeature}" ajax="true" update=" availableFeaturesTable , assignedFeaturesTable "
+								 disabled="#{!eventApplicationBackingBean.m_bolEnableRemoveDlg}"/>
+	        </h:panelGrid>
+	        
+		<p:panel id="assignedFeaturesPanel" header="Assigned Features" styleClass="datatablePickListPanelClass">	
+			<h:panelGroup>
+				<h:outputLabel value="" style="font-weight : bold;"/>
+				<div id="table_div_assignedFeaturesTable">
+		       	<p:dataTable id="assignedFeaturesTable" var="assignedFeaturesTable" widgetVar="assignedFeaturesTable"  
+		       	value="#{eventApplicationBackingBean.m_assignedFeaturesList}"
+		        rows="100" liveResize="true" paginator="true" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}" 
+				resizableColumns="true" styleClass="datatablePickListClass" scrollable="true" scrollHeight="300" rowsPerPageTemplate="10,50,100"
+		        selectionMode="single" selection="#{eventApplicationBackingBean.m_selectedAssignedFeature}" rowKey="#{assignedFeaturesTable.m_strCode}">
+		        
+		        <p:ajax event="sort" oncomplete="updateSortedListAF();" />
+		        <p:ajax event="rowDblselect" listener="#{eventApplicationBackingBean.removeAvailableFeature}" update=" eventApplicationDialogForm:availableFeaturesTable , eventApplicationDialogForm:assignedFeaturesTable "/>
+		        <p:column headerText="Code" sortBy="#{assignedFeaturesTable.m_strCode}">
+		        	<h:outputText value="#{assignedFeaturesTable.m_strCode}"/>
+		        </p:column>
+		        <p:column headerText="Description" sortBy="#{assignedFeaturesTable.m_strDescription}">
+		        	<h:outputText value="#{assignedFeaturesTable.m_strDescription}"/>
+		        </p:column>
+		        </p:dataTable>
+		        </div>   
+		    </h:panelGroup>
+		 </p:panel>        	       
+        </h:panelGrid>
+        </p:panel>
+    	
+    			<h:panelGrid columns="5" style="margin: 0 auto;" id="bottomButtons">
+    			<p:defaultCommand target="okBtn" />
+			    <p:commandButton value="Delete" id="deleteBtn" onclick="PF('confirmDialogDetailDelete').show();" disabled="#{!eventApplicationBackingBean.m_bolEnableDeleteDlg}" tabindex="14"/>
+			    <p:commandButton value="Ok" id="okBtn" onclick="validateEventApplicationDialogFormOnOK('OK_ACTION');" disabled="#{!eventApplicationBackingBean.m_bolEnableOkDlg}" tabindex="17"/>
+			    <p:commandButton value="Cancel" id="cancelBtn" action="#{eventApplicationBackingBean.cancelEventApplication('')}" ajax="false" tabindex="16"/>
+			    <p:commandButton value="Apply" id="applyBtn"  onclick="validateEventApplicationDialogFormOnApply('APPLY_ACTION');" ajax="true"
+			    disabled="#{!eventApplicationBackingBean.m_bolEnableApplyDlg}" tabindex="15"/>
+	   	</h:panelGrid>
+    </div>
+    </h:form>
+    <p:dialog id="partLookupDlg" header="Part Search" closable="true"
+			widgetVar="partLookupDlg" modal="true" height="500" width="700" resizable="false">
+		<h:form id="partLookupDialogForm">
+		<script>
+		$( document ).ready(function() {
+		$("#table_div_partLookupTable").keydown(function(event) {
+		 
+		    if (event.which === 38) {
+		        event.preventDefault();
+		        up('partLookupTable','partLookupDialogForm','partLookupTable',8);
+		    }
+
+		    if (event.which === 40) {
+		        event.preventDefault();
+		        down('partLookupTable','partLookupDialogForm','partLookupTable',8);
+		    }
+		});
+		
+		
+		});
+		</script>
+		<h:inputHidden id="m_strPartNumberFieldId" value="#{lookupBean.m_strPartNumberFieldId}" />
+		<h:inputHidden id="m_strPartNameFieldId" value="#{lookupBean.m_strPartNameFieldId}" />
+		<h:inputHidden id="m_bolEventBased" value="#{lookupBean.m_bolEventBased}" />
+		<p:messages id="partLookMessages" closable="true"/>
+			<p:panel id="partLookupPanel" header="Part Search" style="margin-bottom:10px;" >
+				<h:panelGrid columns="2" layout="grid" styleClass="searchTable">
+					<p:outputLabel for="pLookupEventName" value="Event Name" rendered="#{!empty lookupBean.m_strEventName}" />
+					<p:inputText id="pLookupEventName" value="#{lookupBean.m_strEventName}" rendered="#{!empty lookupBean.m_strEventName}" />
+					<p:outputLabel for="pLookupRevNo" value="Revision Number" rendered="#{!empty lookupBean.m_decRevNo}" />
+					<p:inputText id="pLookupRevNo" value="#{lookupBean.m_intRevNo}" rendered="#{!empty lookupBean.m_decRevNo}" />
+					<p:outputLabel for="pLookupPartNo" value="Part Number" />
+					<p:inputText id="pLookupPartNo" value="#{lookupBean.m_strPartNo}" />
+					<p:outputLabel for="pLookupPartName" value="Part Name" />
+					<p:inputText id="pLookupPartName" value="#{lookupBean.m_strPartName}" styleClass="inputBoxBig"/>
+				</h:panelGrid>
+			</p:panel>
+			<h:panelGrid columns="2" layout="grid" style="margin: 0 auto;">
+				<p:commandButton value="Find Now" actionListener="#{lookupBean.findParts}" ajax="true" update="partLookupTable , partLookMessages"/>
+				<p:commandButton  value="Clear" actionListener="#{lookupBean.clearPartLookup}" ajax="true" update="partLookupPanel , partLookupTable"/>
+			</h:panelGrid>
+			<div id="table_div_partLookupTable">	
+			<p:dataTable id="partLookupTable" widgetVar="partLookupTable" var="part" value="#{lookupBean.m_partLookupList}" styleClass="bigDataTable"
+	    	selectionMode="single" selection="#{lookupBean.m_selectedPartLookupDVO}"  rowKey="#{part.m_strPartNo}" 
+	    	rows="100" liveResize="true" paginator="true" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+			rowsPerPageTemplate="10,50,100"
+	        resizableColumns="true" scrollable="true" scrollHeight="235">
+	        	<p:ajax event="rowDblselect" listener="#{lookupBean.selectPartFromLookup}" oncomplete="PF('partLookupDlg').hide();"/> 
+		        <p:column headerText="Part Number" sortBy="#{part.m_strPartNo}">
+		            <h:outputText value="#{part.m_strPartNo}" />
+		        </p:column>
+		        <p:column headerText="Part Name" sortBy="#{part.m_strPartName}">
+		            <h:outputText value="#{part.m_strPartName}" />
+		        </p:column>
+		        
+		  	</p:dataTable>
+		  	</div>
+			<h:panelGrid columns="2" layout="grid" style="margin: 0 auto;">
+				<p:commandButton value="Ok" actionListener="#{lookupBean.selectPartFromLookup}" ajax="true" oncomplete="PF('partLookupDlg').hide();"/>
+				<p:commandButton  value="Cancel" ajax="true" onclick="PF('partLookupDlg').hide();"/>
+			</h:panelGrid>	
+	</h:form>
+	</p:dialog>
+		<p:dialog id="suppLookupDlg" header="Supplier Search" closable="true"
+				widgetVar="suppLookupDlg" modal="true" height="500" width="700" resizable="false">
+		<h:form id="suppLookupDialogForm">
+		
+			<p:messages id="suppLookMessages" closable="true"/>
+			<p:panel id="suppLookupPanel" header="Supplier Search" style="margin-bottom:10px;" >
+				<h:panelGrid columns="2" layout="grid" styleClass="searchTable">
+					<p:outputLabel for="sLookupEventName" value="Event Name" rendered="#{!empty lookupBean.m_strEventName}" />
+					<p:inputText id="sLookupEventName" value="#{lookupBean.m_strEventName}" rendered="#{!empty lookupBean.m_strEventName}"/>
+					<p:outputLabel for="sLookupRevNo" value="Revision Number" rendered="#{!empty lookupBean.m_decRevNo}" />
+					<p:inputText id="sLookupRevNo" value="#{lookupBean.m_decRevNo}" rendered="#{!empty lookupBean.m_decRevNo}"/>
+					<p:outputLabel for="sLookupSuppNo" value="Supplier Number" />
+					<p:inputText id="sLookupSuppNo" value="#{lookupBean.m_strSupplierNo}" />
+					<p:outputLabel for="sLookupSuppName" value="Supplier Name" />
+					<p:inputText id="sLookupSuppName" value="#{lookupBean.m_strSupplierName}" styleClass="inputBoxBig"/>
+				</h:panelGrid>
+			</p:panel>
+			<h:panelGrid columns="2" layout="grid" style="margin: 0 auto;">
+				<p:commandButton value="Find Now" actionListener="#{lookupBean.findSuppliers}" ajax="true" update="suppLookupTable , suppLookMessages"/>
+				<p:commandButton  value="Clear" actionListener="#{lookupBean.clearSupplierLookup}" ajax="true" update="suppLookupPanel , suppLookupTable"/>
+			</h:panelGrid>
+			<div id="table_div_suppLookupTable">	
+			<p:dataTable id="suppLookupTable" widgetVar="suppLookupTable" var="supp" value="#{lookupBean.m_supplierLookupList}" styleClass="bigDataTable"
+	    	selectionMode="single" selection="#{lookupBean.m_selectedSupplierLookupDVO}"  rowKey="#{supp.m_strKey}" 
+	    	rows="100" liveResize="true" paginator="true" paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+			rowsPerPageTemplate="10,50,100"
+	        resizableColumns="true" scrollable="true" scrollHeight="235">
+	        	<p:ajax event="rowDblselect" listener="#{lookupBean.selectSupplierFromLookup}" oncomplete="PF('suppLookupDlg').hide();"/>
+		        <p:column headerText="Supplier Number" sortBy="#{supp.m_strSupplierNo}">
+		            <h:outputText value="#{supp.m_strSupplierNo}" />
+		        </p:column>
+		        <p:column headerText="Supplier Name" sortBy="#{supp.m_strSupplierName}">
+		            <h:outputText value="#{supp.m_strSupplierName}" />
+		        </p:column>
+		  	</p:dataTable>
+		  	</div>
+			<h:panelGrid columns="2" layout="grid" style="margin: 0 auto;">
+				<p:commandButton value="Ok" actionListener="#{lookupBean.selectSupplierFromLookup}" ajax="true" oncomplete="PF('suppLookupDlg').hide();"/>
+				<p:commandButton  value="Cancel" ajax="true" onclick="PF('suppLookupDlg').hide();"/>
+			</h:panelGrid>	
+		</h:form>		
+		</p:dialog>
+		<p:draggable for="confirmDialogDetailUpdate" />
+		<p:confirmDialog id="confirmDialogDetailUpdate" message="Are you sure you want to update this record ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogDetailUpdate" appendTo="@(body)">  
+    		<h:panelGrid columns="1" styleClass="buttonGridStyle" >
+    		<p:focus context="confirmDialogDetailUpdate"/> 
+	        <h:panelGroup >  
+	    	<p:commandButton id="confirmDetailUpdate" value="Yes" action="#{eventApplicationBackingBean.validateActualEventIsAttachedToBudgetForDetails}" oncomplete="PF('confirmDialogDetailUpdate').hide();" 
+	    		onclick="PF('confirmDialogDetailUpdate').hide();" update=" :eventApplicationDialogForm:featuresPanel , :eventApplicationDialogForm:messages , :eventApplicationDialogForm:maintainEventApplicationTable" />
+	      	<p:commandButton id="declineDetailUpdate" value="No" onclick="PF('confirmDialogDetailUpdate').hide();" />
+	      	</h:panelGroup>
+	      	</h:panelGrid>
+    	</p:confirmDialog>
+    	<p:draggable for="confirmDialogDetailUpdateToBudget" />
+		<p:confirmDialog id="confirmDialogDetailUpdateToBudget" message="#{eventApplicationBackingBean.m_strValidateActualAttachedToBudgetMessage}"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogDetailUpdateToBudget" appendTo="@(body)">  
+    		<h:panelGrid columns="1" styleClass="buttonGridStyle" >
+    		<p:focus context="confirmDialogDetailUpdateToBudget"/> 
+	        <h:panelGroup >  
+	    	<p:commandButton id="confirmDetailUpdateToBudget" value="Yes" action="#{eventApplicationBackingBean.updateEventApplicationToActAndBudForDetails}"
+	    		onclick="PF('confirmDialogDetailUpdateToBudget').hide();" update=" :eventApplicationDialogForm:featuresPanel , :eventApplicationDialogForm:messages , :eventApplicationDialogForm:maintainEventApplicationTable" />
+	      	<p:commandButton id="declineDetailUpdateToBudget" value="No" action="#{eventApplicationBackingBean.updateEventApplication}" 
+	      		onclick="PF('confirmDialogDetailUpdateToBudget').hide();" update=" :eventApplicationDialogForm:featuresPanel , :eventApplicationDialogForm:messages , :eventApplicationDialogForm:maintainEventApplicationTable"/>
+	      	</h:panelGroup>
+	      	</h:panelGrid>
+    	</p:confirmDialog>
+    	<p:draggable for="confirmDialogDetailBudgetFreez" />
+		<p:confirmDialog id="confirmDialogDetailBudgetFreez" message="#{eventApplicationBackingBean.m_strValidateActualAttachedToBudgetMessage}"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogDetailBudgetFreez" appendTo="@(body)">  
+    		<h:panelGrid columns="1" styleClass="buttonGridStyle" >
+    		<p:focus context="confirmDialogDetailBudgetFreez"/> 
+	        <h:panelGroup >  
+	      	<p:commandButton id="declineDetailFreez" value="Close"
+	      		onclick="PF('confirmDialogDetailBudgetFreez').hide();" update=" :eventApplicationDialogForm:featuresPanel , :eventApplicationDialogForm:messages , :eventApplicationDialogForm:maintainEventApplicationTable"/>
+	      	</h:panelGroup>
+	      	</h:panelGrid>
+    	</p:confirmDialog>
+    	
+    	<p:draggable for="confirmDialogDetailDelete" />
+    	<p:confirmDialog id="confirmDialogDetailDelete" message="Are you sure you want to delete this record ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogDetailDelete" appendTo="@(body)">  
+    		<h:panelGrid columns="1" styleClass="buttonGridStyle" > 
+	        <h:panelGroup >  
+	    	<p:commandButton id="confirmDetailDelete" value="Yes" action="#{eventApplicationBackingBean.deleteEventApplication}" oncomplete="PF('confirmDialogDetailDelete').hide();" 
+	    	update=":eventApplicationDialogForm:maintainEventApplicationTable, :eventApplicationDialogForm:messages" />
+	
+	      	<p:commandButton id="declineDetailDelete" value="No" onclick="PF('confirmDialogDetailDelete').hide();" />
+	      	</h:panelGroup>
+	      	</h:panelGrid>
+    	</p:confirmDialog>
+    	<p:draggable for="confirmDialogAdd" />
+        <p:confirmDialog id="confirmDialogAdd" message="Are you sure you want to add this record ?"  
+    		header="Confirm" severity="alert" widgetVar="confirmDialogAdd" appendTo="@(body)"> 
+    		<h:panelGrid columns="1" styleClass="buttonGridStyle" > 
+    		<p:focus context="confirmDialogAdd"/>
+	        <h:panelGroup >   
+	    	<p:commandButton id="confirmAdd" value="Yes" action="#{eventApplicationBackingBean.addEventApplication}" oncomplete="PF('confirmDialogAdd').hide();" update=" :eventApplicationDialogForm:featuresPanel , :eventApplicationDialogForm:messages , :eventApplicationDialogForm:mode , :eventApplicationDialogForm:maintainEventApplicationTable  " />
+	      	<p:commandButton id="declineAdd" value="No" onclick="PF('confirmDialogAdd').hide();" />
+	      	</h:panelGroup>
+	      	</h:panelGrid>
+    	</p:confirmDialog>
+    	
+</h:body>
+</html>
